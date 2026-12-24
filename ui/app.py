@@ -577,7 +577,7 @@ def load_profile():
             "個人化設定已載入",
         )
     except Exception as e:
-        return "omnivore", "none", [], 1, f"載入失敗：{e}"
+        return "omnivore", "none", [], f"載入失敗：{e}"
 
 def save_profile(diet, goal, allergies):
     clean_allergies = allergies if isinstance(allergies, list) else []  # 飲食習慣的

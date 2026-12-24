@@ -59,6 +59,7 @@
       "lacto"
     ],
     "allergens": [
+      "gluten",
       "nuts"
     ],
     "nutrition": {
@@ -267,7 +268,8 @@
       "omnivore"
     ],
     "allergens": [
-      "egg"
+      "egg",
+      "gluten"
     ],
     "nutrition": {
       "calories": 580,
@@ -396,7 +398,9 @@
       "omnivore"
     ],
     "allergens": [
-      "egg"
+      "egg",
+      "gluten",
+      "seafood"
     ],
     "nutrition": {
       "calories": 720,
@@ -453,7 +457,9 @@
       "omnivore"
     ],
     "allergens": [
-      "nuts"
+      "gluten",
+      "nuts",
+      "seafood"
     ],
     "nutrition": {
       "calories": 380,
@@ -497,7 +503,9 @@
     "diet": [
       "omnivore"
     ],
-    "allergens": [],
+    "allergens": [
+      "seafood"
+    ],
     "nutrition": {
       "calories": 320,
       "protein_g": 32,
@@ -582,6 +590,7 @@
     ],
     "allergens": [
       "egg",
+      "gluten",
       "seafood"
     ],
     "nutrition": {
@@ -779,6 +788,7 @@
       "omnivore"
     ],
     "allergens": [
+      "gluten",
       "nuts"
     ],
     "nutrition": {
@@ -864,7 +874,9 @@
       "ovo",
       "lacto"
     ],
-    "allergens": [],
+    "allergens": [
+      "gluten"
+    ],
     "nutrition": {
       "calories": 220,
       "protein_g": 18,
@@ -996,7 +1008,9 @@
       "ovo",
       "lacto"
     ],
-    "allergens": [],
+    "allergens": [
+      "gluten"
+    ],
     "nutrition": {
       "calories": 280,
       "protein_g": 16,
@@ -1040,6 +1054,7 @@
       "lacto"
     ],
     "allergens": [
+      "gluten",
       "nuts"
     ],
     "nutrition": {
@@ -1083,6 +1098,7 @@
       "lacto"
     ],
     "allergens": [
+      "gluten",
       "nuts"
     ],
     "nutrition": {
@@ -1314,7 +1330,9 @@
       "ovo",
       "lacto"
     ],
-    "allergens": [],
+    "allergens": [
+      "seafood"
+    ],
     "nutrition": {
       "calories": 160,
       "protein_g": 5,
@@ -1398,7 +1416,9 @@
       "lacto"
     ],
     "allergens": [
-      "nuts"
+      "gluten",
+      "nuts",
+      "seafood"
     ],
     "nutrition": {
       "calories": 260,
@@ -1524,7 +1544,8 @@
       "ovo"
     ],
     "allergens": [
-      "egg"
+      "egg",
+      "gluten"
     ],
     "nutrition": {
       "calories": 220,
@@ -1557,6 +1578,7 @@
       "omnivore"
     ],
     "allergens": [
+      "gluten",
       "nuts"
     ],
     "nutrition": {
@@ -1629,6 +1651,7 @@
       "omnivore"
     ],
     "allergens": [
+      "gluten",
       "nuts"
     ],
     "nutrition": {
@@ -1766,7 +1789,8 @@
       "omnivore"
     ],
     "allergens": [
-      "egg"
+      "egg",
+      "gluten"
     ],
     "nutrition": {
       "calories": 540,
@@ -1923,6 +1947,7 @@
       "omnivore"
     ],
     "allergens": [
+      "gluten",
       "nuts"
     ],
     "nutrition": {
@@ -1964,6 +1989,7 @@
       "omnivore"
     ],
     "allergens": [
+      "gluten",
       "seafood"
     ],
     "nutrition": {
@@ -2166,7 +2192,9 @@
     "diet": [
       "omnivore"
     ],
-    "allergens": [],
+    "allergens": [
+      "gluten"
+    ],
     "nutrition": {
       "calories": 480,
       "protein_g": 38,
@@ -2205,7 +2233,9 @@
     "diet": [
       "omnivore"
     ],
-    "allergens": [],
+    "allergens": [
+      "seafood"
+    ],
     "nutrition": {
       "calories": 280,
       "protein_g": 30,
@@ -2246,6 +2276,7 @@
       "omnivore"
     ],
     "allergens": [
+      "gluten",
       "nuts"
     ],
     "nutrition": {
@@ -2290,7 +2321,8 @@
       "omnivore"
     ],
     "allergens": [
-      "egg"
+      "egg",
+      "gluten"
     ],
     "nutrition": {
       "calories": 620,
@@ -2557,6 +2589,7 @@
     ],
     "allergens": [
       "egg",
+      "gluten",
       "seafood"
     ],
     "nutrition": {
@@ -2867,7 +2900,8 @@
       "omnivore"
     ],
     "allergens": [
-      "egg"
+      "egg",
+      "gluten"
     ],
     "nutrition": {
       "calories": 1560,
@@ -2918,6 +2952,7 @@
     ],
     "allergens": [
       "egg",
+      "gluten",
       "seafood"
     ],
     "nutrition": {
@@ -2968,7 +3003,8 @@
       "omnivore"
     ],
     "allergens": [
-      "egg"
+      "egg",
+      "gluten"
     ],
     "nutrition": {
       "calories": 420,
@@ -3102,7 +3138,8 @@
     ],
     "allergens": [
       "dairy",
-      "egg"
+      "egg",
+      "gluten"
     ],
     "nutrition": {
       "calories": 220,
@@ -3139,7 +3176,8 @@
       "omnivore"
     ],
     "allergens": [
-      "egg"
+      "egg",
+      "gluten"
     ],
     "nutrition": {
       "calories": 260,
@@ -3174,7 +3212,8 @@
       "omnivore"
     ],
     "allergens": [
-      "egg"
+      "egg",
+      "gluten"
     ],
     "nutrition": {
       "calories": 420,
@@ -3261,7 +3300,9 @@
     "diet": [
       "omnivore"
     ],
-    "allergens": [],
+    "allergens": [
+      "egg"
+    ],
     "nutrition": {
       "calories": 0,
       "protein_g": 0,
@@ -3305,7 +3346,10 @@
     "diet": [
       "omnivore"
     ],
-    "allergens": [],
+    "allergens": [
+      "egg",
+      "gluten"
+    ],
     "nutrition": {
       "calories": 0,
       "protein_g": 0,
@@ -3351,6 +3395,7 @@
       "omnivore"
     ],
     "allergens": [
+      "gluten",
       "seafood"
     ],
     "nutrition": {
@@ -3699,7 +3744,9 @@
     "diet": [
       "omnivore"
     ],
-    "allergens": [],
+    "allergens": [
+      "gluten"
+    ],
     "nutrition": {
       "calories": 0,
       "protein_g": 0,
@@ -3875,7 +3922,8 @@
       "omnivore"
     ],
     "allergens": [
-      "egg"
+      "egg",
+      "gluten"
     ],
     "nutrition": {
       "calories": 225,
