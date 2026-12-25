@@ -39,6 +39,23 @@ LABEL_CATALOG = [
             "a photo of peeled hard boiled eggs with white surface and yellow center",
             "a photo of sliced boiled egg halves showing bright yolk and soft white",
             "a photo of boiled eggs in their shells in a bowl of cold water",
+            "a photo of halved hard boiled eggs with the yolk side up on a plate",
+        ],
+    },
+    {
+        "name": "滷蛋",
+        "prompts": [
+            "a photo of dark brown soy sauce braised eggs in a bowl of dark broth",
+            "a photo of whole peeled eggs stained brown from stewing in soy sauce",
+            "a photo of a brown Taiwanese braised egg served on rice with meat",
+        ],
+    },
+    {
+        "name": "茶葉蛋",
+        "prompts": [
+            "a photo of Chinese tea eggs with a brown marbled crackle pattern",
+            "a photo of a peeled tea egg with dark cracked lines on its white surface",
+            "a photo of tea eggs with cracked shells and a marbled web of brown lines",
         ],
     },
     {
