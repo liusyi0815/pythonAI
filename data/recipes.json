@@ -514,7 +514,8 @@
       "omnivore"
     ],
     "allergens": [
-      "seafood"
+      "seafood",
+      "gluten"
     ],
     "nutrition": {
       "calories": 320,
@@ -1227,7 +1228,9 @@
       "ovo",
       "lacto"
     ],
-    "allergens": [],
+    "allergens": [
+      "gluten"
+    ],
     "nutrition": {
       "calories": 380,
       "protein_g": 10,
@@ -1915,7 +1918,8 @@
     ],
     "allergens": [
       "dairy",
-      "seafood"
+      "seafood",
+      "gluten"
     ],
     "nutrition": {
       "calories": 320,
@@ -2083,7 +2087,8 @@
       "omnivore"
     ],
     "allergens": [
-      "seafood"
+      "seafood",
+      "gluten"
     ],
     "nutrition": {
       "calories": 480,
@@ -2293,7 +2298,8 @@
       "omnivore"
     ],
     "allergens": [
-      "seafood"
+      "seafood",
+      "gluten"
     ],
     "nutrition": {
       "calories": 280,
