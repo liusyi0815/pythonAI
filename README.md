@@ -17,6 +17,10 @@
 目前在`data/prepare_recommender_dataset.py`裡有產生各種個人偏好(飲食習慣、過敏原、健康目標)的訓練樣本
 但在`models/recommender/predictor.py`也有針對一些常見的食材做硬性過濾，保證忌口的一定會被篩選掉
 
+食材名稱統一由 `models/recommender/ingredients.py` 處理：把「馬鈴薯 300克」拆成名稱與份量，並合併同義名稱。
+食材符合度只計算主要食材，不計調味料；推薦結果依「符合度 + 用掉現有食材的比例」排序。
+新增食譜時，如果出現新的寫法或調味料，請一併補進該檔案的 `ALIASES` 或 `SEASONINGS`。
+
 ## 技術架構
 
 - Frontend: Gradio
@@ -52,6 +56,7 @@ PythonAITest/
 │  └─ recommender/
 │     ├─ model.py
 │     ├─ predictor.py
+│     ├─ ingredients.py     食材名稱、份量拆解與符合度計算
 │     ├─ profile_encoder.py
 │     ├─ train.py
 │     └─ vocab.py

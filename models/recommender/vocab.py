@@ -1,13 +1,11 @@
 import json
 from pathlib import Path
 
+from models.recommender.ingredients import PARENTS, main_ingredients
+
 VOCAB_PATH = Path("data/ingredient_vocab.json")
 RECIPE_PATH = Path("data/recipes.json")
 MAX_INGREDIENTS = 20
-
-
-def normalize_ingredient(name: str) -> str:
-    return str(name).strip()
 
 
 def build_ingredient_vocab(recipe_path: Path = RECIPE_PATH) -> dict[str, int]:
@@ -17,10 +15,9 @@ def build_ingredient_vocab(recipe_path: Path = RECIPE_PATH) -> dict[str, int]:
     ingredients = set()
     for recipe in recipes:
         for key in ("required_ingredients", "optional_ingredients"):
-            for item in recipe.get(key, []):
-                item = normalize_ingredient(item)
-                if item:
-                    ingredients.add(item)
+            ingredients.update(main_ingredients(recipe.get(key, [])))
+    # 統稱也要有編號，使用者只輸入「雞肉」時模型才認得
+    ingredients.update(PARENTS[name] for name in list(ingredients) if name in PARENTS)
 
     vocab = {"<PAD>": 0}
     for idx, ingredient in enumerate(sorted(ingredients), start=1):
@@ -52,8 +49,8 @@ def tokenize_ingredients(
     max_len: int = MAX_INGREDIENTS,  # 前面有宣告MAX_INGREDIENTS = 20
 ) -> list[int]:
     vocab = vocab or load_ingredient_vocab()
+    # 調味料與不認得的食材直接略過，不佔位置
     ids = [
-        vocab.get(normalize_ingredient(ingredient), 0)
-        for ingredient in ingredients
+        vocab[name] for name in main_ingredients(ingredients) if name in vocab
     ][:max_len]
     return ids + [0] * (max_len - len(ids))

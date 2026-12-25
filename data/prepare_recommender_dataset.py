@@ -1,9 +1,11 @@
 import json
 import random
 import sys
-import os
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from models.recommender.ingredients import PARENTS, main_ingredients
 from models.recommender.profile_encoder import encode_profile
 from models.recommender.vocab import (
     build_ingredient_vocab,
@@ -34,22 +36,27 @@ def generate_samples(n_samples: int = 50000) -> list[dict]:
         target_recipe = random.choice(recipes)
         target_idx = recipe_ids.index(target_recipe["id"])
 
-        required = target_recipe.get("required_ingredients", [])
-        n_extra = random.randint(0, 5)
+        required = main_ingredients(target_recipe.get("required_ingredients", []))
+        n_extra = random.randint(0, 3)
         extra_candidates = [item for item in all_ingredients if item not in required]
         extra = random.sample(extra_candidates, min(n_extra, len(extra_candidates)))
 
-        owned = [item for item in required if random.random() > 0.2] + extra
+        # 使用者通常只有部分食材：隨機保留四成到全部，至少一樣
+        keep = random.uniform(0.4, 1.0)
+        owned = [item for item in required if random.random() < keep]
+        owned = owned or [random.choice(required)]
+        # 有時只會輸入統稱，例如用「雞肉」代替「雞胸肉」
+        owned = [
+            PARENTS[item] if item in PARENTS and random.random() < 0.2 else item
+            for item in owned
+        ] + extra
         random.shuffle(owned)
 
         user_profile = {
-            "diet": random.choice(DIET_OPTIONS),
+            "diet": random.choice(target_recipe.get("diet") or DIET_OPTIONS),
             "goal": random.choice(GOAL_OPTIONS),
             "allergies": random.choice(ALLERGY_OPTIONS),
         }
-
-        if user_profile["diet"] not in target_recipe.get("diet", []):
-            continue
 
         allergy_set = {item for item in user_profile["allergies"].split(",") if item}
         if allergy_set & set(target_recipe.get("allergens", [])):
@@ -68,7 +75,7 @@ if __name__ == "__main__":
     print("Generating recommender training data...")
     samples = generate_samples(50000)
     OUTPUT_PATH.write_text(
-        json.dumps(samples, ensure_ascii=False, indent=2),
+        json.dumps(samples, ensure_ascii=False),
         encoding="utf-8",
     )
     print(f"Generated {len(samples)} samples -> {OUTPUT_PATH}")

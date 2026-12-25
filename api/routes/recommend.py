@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from api.schemas import (RecommendRequest, RecommendResponse,
                           RecipeResult, NutritionInfo)
 from api.dependencies import get_predictor, get_user_repo
+from models.recommender.ingredients import match_ratio, usage_ratio
 from models.recommender.predictor import MenuPredictor
 from data.repository import UserRepo
 
@@ -49,18 +50,15 @@ async def recommend_menu(
         )
 
 
-    # 3. 計算每道食譜的食材符合率
-    owned_set = set(body.ingredients)
-
-    def calc_match(recipe: dict) -> float:
-        req = recipe["required_ingredients"]
-        if not req:
-            return 1.0
-        matched = sum(
-            1 for r in req
-            if any(ing in r for ing in owned_set)  # 改成「包含」比對
+    # 3. 依「食材符合度 + 用掉現有食材的比例」排序，同分時維持模型的順序
+    def rank_score(recipe: dict) -> float:
+        required = recipe["required_ingredients"]
+        return (
+            match_ratio(required, body.ingredients)
+            + usage_ratio(body.ingredients, required + recipe["optional_ingredients"])
         )
-        return round(matched / len(req), 2)
+
+    recipes = sorted(recipes, key=rank_score, reverse=True)[:3]
 
     results = [
     RecipeResult(
@@ -68,13 +66,10 @@ async def recommend_menu(
            if k in RecipeResult.model_fields
            and k != "nutrition"},        # 加這行排除 nutrition
         nutrition=NutritionInfo(**clean_nutrition(recipe.get("nutrition", {}))),
-        match_ratio=calc_match(recipe),
+        match_ratio=match_ratio(recipe["required_ingredients"], body.ingredients),
     )
     for recipe in recipes
     ]
-
-    results.sort(key=lambda r: r.match_ratio, reverse=True)
-    results = results[:3]
 
     return RecommendResponse(
         recipes=results,
