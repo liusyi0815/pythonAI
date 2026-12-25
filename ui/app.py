@@ -8,7 +8,7 @@ import os
 import base64 
 import gradio as gr
 from ui.api_client import client
-from ui.components import history_to_dataframe, recipe_to_markdown
+from ui.components import fridge_to_dataframe, history_to_dataframe, recipe_to_markdown
 
 USER_ID = 1
 
@@ -434,16 +434,16 @@ input[type="checkbox"]:checked:hover {
     outline: none !important;
 }
 
-#history-table,
-#history-table,
-#history-table table,
-#history-table thead,
-#history-table tbody,
-#history-table tr,
-#history-table td,
-#history-table .table-wrap,
-#history-table .cell-wrap,
-#history-table [class="svelte-"] {
+:is(#history-table, #fridge-table),
+:is(#history-table, #fridge-table),
+:is(#history-table, #fridge-table) table,
+:is(#history-table, #fridge-table) thead,
+:is(#history-table, #fridge-table) tbody,
+:is(#history-table, #fridge-table) tr,
+:is(#history-table, #fridge-table) td,
+:is(#history-table, #fridge-table) .table-wrap,
+:is(#history-table, #fridge-table) .cell-wrap,
+:is(#history-table, #fridge-table) [class="svelte-"] {
     background-color: #F8FAFF !important;
     background: #F8FAFF !important;
     background-image: none !important;
@@ -451,43 +451,43 @@ input[type="checkbox"]:checked:hover {
 }
 
 / 表頭維持深藍底白字 /
-#history-table thead,
-#history-table thead tr,
-#history-table thead th,
-#history-table thead {
+:is(#history-table, #fridge-table) thead,
+:is(#history-table, #fridge-table) thead tr,
+:is(#history-table, #fridge-table) thead th,
+:is(#history-table, #fridge-table) thead {
     background-color: #244D82 !important;
     background: #244D82 !important;
     color: #FFF3D0 !important;
 }
 
 /* hover 高亮 /
-#history-table tbody tr:hover,
-#history-table tbody tr:hover,
-#history-table tbody tr:hover td {
+:is(#history-table, #fridge-table) tbody tr:hover,
+:is(#history-table, #fridge-table) tbody tr:hover,
+:is(#history-table, #fridge-table) tbody tr:hover td {
     background-color: #FFFAED !important;
     background: #FFFAED !important;
 }
 
 /* 攔截系統深色模式 /
 @media (prefers-color-scheme: dark) {
-    #history-table,
-    #history-table,
-    #history-table tr,
-    #history-table td {
+    :is(#history-table, #fridge-table),
+    :is(#history-table, #fridge-table),
+    :is(#history-table, #fridge-table) tr,
+    :is(#history-table, #fridge-table) td {
         background-color: #F8FAFF !important;
         background: #F8FAFF !important;
         color: #000000 !important;
     }
-    #history-table thead,
-    #history-table thead ,
-    #history-table thead th {
+    :is(#history-table, #fridge-table) thead,
+    :is(#history-table, #fridge-table) thead ,
+    :is(#history-table, #fridge-table) thead th {
         background-color: #244D82 !important;
         color: #FFF3D0 !important;
     }
 }
 
 / 覆蓋 Gradio 內部的 CSS 變數 */
-#history-table {
+:is(#history-table, #fridge-table) {
     --table-row-focus-background-fill: #FFFAED !important;
     --table-even-background-fill: #F8FAFF !important;
     --table-odd-background-fill: #F8FAFF !important;
@@ -635,16 +635,19 @@ def find_recipe_by_history_name(recipe_name: str) -> dict | None:
             return recipe
     return None
 
-def show_history_detail(table_data, history_items, evt: gr.SelectData):
+def show_history_detail(history_items, evt: gr.SelectData):
     try:
-        if table_data is None or len(table_data) == 0:
+        if not history_items:
             return "<p style='color:#555555;'>目前沒有可查看的歷史菜單。</p>", None
-        row_idx = evt.index[0] if isinstance(evt.index, (list, tuple)) else evt.index
-        row = table_data.iloc[row_idx].tolist() if hasattr(table_data, "iloc") else table_data[row_idx]
-        recipe_name = row[0]
-        selected_id = None
-        if history_items and row_idx < len(history_items):
-            selected_id = history_items[row_idx].get("id")
+        # 用該列的內容比對，不用列號：表格排序後列號會對不上，可能刪到別筆
+        recipe_name, eaten_on = (str(value or "") for value in evt.row_value[:2])
+        selected_id = next(
+            (
+                item["id"] for item in history_items
+                if item["recipe_name"] == recipe_name and item["eaten_at"][:10] == eaten_on
+            ),
+            None,
+        )
         recipe = find_recipe_by_history_name(recipe_name)
         if not recipe:
             safe_name = html.escape(str(recipe_name))
@@ -766,6 +769,63 @@ def delete_selected_history(selected_history_id):
         )
 
 
+# ── 我的冰箱 ──
+def load_fridge(note: str = ""):
+    """回傳 (表格, 狀態文字, 食材資料, 清空選取)"""
+    try:
+        items = client.get_fridge(USER_ID)
+    except Exception as e:
+        return [], f"載入失敗：{e}", [], None
+    summary = f"冰箱裡有 {len(items)} 樣食材" if items else "冰箱目前是空的"
+    expired = [i["name"] for i in items if i["days_left"] is not None and i["days_left"] < 0]
+    if expired:
+        summary += f"　⚠️ 已過期：{'、'.join(expired)}，請確認後移除"
+    return fridge_to_dataframe(items), f"{note}{summary}", items, None
+
+def add_to_fridge(names: str, expires_on):
+    items = split_ingredients(names or "")
+    if not items:
+        return (*load_fridge("請先輸入食材名稱。"), names, expires_on)
+    try:
+        client.add_fridge_items(USER_ID, items, str(expires_on)[:10] if expires_on else None)
+    except Exception as e:
+        return (*load_fridge(f"加入失敗：{e}　"), names, expires_on)
+    # 清空名稱與日期，避免下一樣食材誤用同一個到期日
+    return (*load_fridge(f"✅ 已加入 {len(items)} 樣。"), "", None)
+
+def select_fridge_item(fridge_items, evt: gr.SelectData):
+    # 用該列的內容比對，不用列號：表格被點標題排序後，列號會對不上
+    selected = [str(value or "") for value in evt.row_value[:3]]
+    for item in fridge_items or []:
+        if selected == [item["name"], item["quantity"], item["expires_on"] or ""]:
+            return item["id"], f"已選取：{' '.join(filter(None, selected))}"
+    return None, "請重新選取"
+
+def remove_fridge_item(selected_id):
+    if selected_id is None:
+        return load_fridge("請先在表格點選一樣食材。")
+    try:
+        client.delete_fridge_item(USER_ID, int(selected_id))
+        return load_fridge("✅ 已移除。")
+    except Exception as e:
+        return load_fridge(f"移除失敗：{e}　")
+
+def fill_from_fridge(ingredient_str: str):
+    """把冰箱食材併入清單，快過期的在前；已過期的不帶入。"""
+    try:
+        items = client.get_fridge(USER_ID)
+    except Exception as e:
+        return ingredient_str, f"載入失敗：{e}"
+    names = split_ingredients(ingredient_str or "")
+    usable = [i for i in items if i["days_left"] is None or i["days_left"] >= 0]
+    expired = [i["name"] for i in items if i not in usable]
+    added = [n for n in dict.fromkeys(i["name"] for i in usable) if n not in names]
+    status = f"已帶入 {len(added)} 樣冰箱食材" if added else "冰箱沒有其他可帶入的食材"
+    if expired:
+        status += f"（已過期未帶入：{'、'.join(expired)}）"
+    return "、".join(names + added), status
+
+
 # ============================================================
 # 建立 Gradio 介面
 # ============================================================
@@ -802,6 +862,8 @@ with gr.Blocks(
                     placeholder="例如：雞胸肉、番茄、雞蛋",
                     lines=4,
                 )
+                fridge_fill_btn = gr.Button("🧊 帶入冰箱食材", variant="secondary")
+                fridge_fill_status = gr.Markdown("")
                 generate_btn = gr.Button("開始進行推薦！", variant="primary")
 
             with gr.Column(scale=2):
@@ -825,12 +887,54 @@ with gr.Blocks(
                 save_status = gr.Markdown("")
 
         recognize_btn.click(fn=run_image_recognition, inputs=[image_input], outputs=[ingredient_input, recognize_status])
+        fridge_fill_btn.click(fn=fill_from_fridge, inputs=[ingredient_input], outputs=[ingredient_input, fridge_fill_status])
         generate_btn.click(fn=generate_menu, inputs=[ingredient_input], outputs=[recipe_out_1, recipe_out_2, recipe_out_3])
         save_btn_1.click(fn=lambda md, ing: save_recipe(md, 0, ing), inputs=[recipe_out_1, ingredient_input], outputs=[save_status])
         save_btn_2.click(fn=lambda md, ing: save_recipe(md, 1, ing), inputs=[recipe_out_2, ingredient_input], outputs=[save_status])
         save_btn_3.click(fn=lambda md, ing: save_recipe(md, 2, ing), inputs=[recipe_out_3, ingredient_input], outputs=[save_status])
 
-    # ── Tab 2：個人化設定 ──
+    # ── Tab 2：我的冰箱 ──
+    with gr.Tab("🧊 我的冰箱") as fridge_tab:
+        gr.HTML("""
+        <div style="text-align:center; padding:10px 0;">
+            <h2 style="font-size:1.8em;">🧊 我的冰箱</h2>
+        </div>""")
+        gr.Markdown("記錄食材和到期日，推薦時會優先用掉 3 天內到期的食材")
+        fridge_items_state = gr.State([])
+        selected_fridge_id = gr.State(None)
+        with gr.Row():
+            with gr.Column(scale=1):
+                fridge_names = gr.Textbox(
+                    label="食材",
+                    placeholder="例如：雞蛋 6顆、牛奶 1瓶",
+                    info="可一次輸入多樣，會使用同一個到期日",
+                    lines=2,
+                )
+                fridge_expires = gr.DateTime(
+                    label="到期日（可不填，格式 2026-01-31）",
+                    include_time=False,
+                    type="string",
+                )
+                add_fridge_btn = gr.Button("➕ 加入冰箱", variant="primary")
+            with gr.Column(scale=2):
+                fridge_table = gr.Dataframe(
+                    headers=["食材", "份量", "到期日", "狀態"],
+                    datatype=["str", "str", "str", "str"],
+                    interactive=False,
+                    wrap=True,
+                    label="冰箱食材",
+                    elem_id="fridge-table",
+                )
+                fridge_status_md = gr.Markdown("")
+                remove_fridge_btn = gr.Button("🗑️ 用完了，移除選取的食材", variant="stop")
+
+        fridge_outputs = [fridge_table, fridge_status_md, fridge_items_state, selected_fridge_id]
+        fridge_tab.select(fn=load_fridge, outputs=fridge_outputs)
+        add_fridge_btn.click(fn=add_to_fridge, inputs=[fridge_names, fridge_expires], outputs=[*fridge_outputs, fridge_names, fridge_expires])
+        fridge_table.select(fn=select_fridge_item, inputs=[fridge_items_state], outputs=[selected_fridge_id, fridge_status_md])
+        remove_fridge_btn.click(fn=remove_fridge_item, inputs=[selected_fridge_id], outputs=fridge_outputs)
+
+    # ── Tab 3：個人化設定 ──
     with gr.Tab("個人化設定"):
         gr.HTML("""     
         <div style="background-color:#FFFAED; padding:12px; border-radius:10px; text-align:center;">
@@ -883,7 +987,7 @@ with gr.Blocks(
         load_profile_btn.click(fn=load_profile, outputs=[diet_radio, goal_radio, allergy_check, profile_status])
         save_profile_btn.click(fn=save_profile, inputs=[diet_radio, goal_radio, allergy_check], outputs=[profile_status])
 
-    # ── Tab 3：歷史菜單 ──
+    # ── Tab 4：歷史菜單 ──
     with gr.Tab("📜 歷史菜單") as history_tab:
         gr.HTML("""
         <div style="text-align:center; padding:10px 0;">
@@ -936,7 +1040,7 @@ with gr.Blocks(
         )
         history_table.select(
             fn=show_history_detail,
-            inputs=[history_table, history_items_state],
+            inputs=[history_items_state],
             outputs=[history_detail, selected_history_id],
         )
         delete_history_btn.click(

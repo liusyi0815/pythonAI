@@ -79,6 +79,23 @@ class MenuAPIClient:
         )
         resp.raise_for_status()
 
+    def get_fridge(self, user_id: int) -> list[dict]:
+        resp = requests.get(f"{BASE_URL}/fridge/{user_id}", timeout=10)
+        resp.raise_for_status()
+        return resp.json()["items"]
+
+    def add_fridge_items(self, user_id: int, items: list[str], expires_on: str | None):
+        resp = requests.post(
+            f"{BASE_URL}/fridge/add",
+            json={"user_id": user_id, "items": items, "expires_on": expires_on},
+            timeout=10,
+        )
+        resp.raise_for_status()
+
+    def delete_fridge_item(self, user_id: int, item_id: int):
+        resp = requests.delete(f"{BASE_URL}/fridge/{user_id}/{item_id}", timeout=10)
+        resp.raise_for_status()
+
     def get_recipe_repo(self) -> list[dict]:
         with open("data/recipes.json", encoding="utf-8-sig") as f:
             return json.load(f)

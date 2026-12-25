@@ -32,12 +32,18 @@ def init_db():
         user_id  INTEGER REFERENCES users(id),
         name     TEXT,
         quantity TEXT,
-        added_at TEXT DEFAULT CURRENT_TIMESTAMP
+        added_at TEXT DEFAULT CURRENT_TIMESTAMP,
+        expires_on TEXT
     );
 
     INSERT OR IGNORE INTO users (id, name, diet, goal, allergies, servings)
     VALUES (1, '預設使用者', 'omnivore', 'none', '', 1);
     """)
+
+    # 舊資料庫的 fridge 沒有到期日欄位，補上（不影響既有資料）
+    columns = [row[1] for row in cur.execute("PRAGMA table_info(fridge)")]
+    if "expires_on" not in columns:
+        cur.execute("ALTER TABLE fridge ADD COLUMN expires_on TEXT")
 
     conn.commit()
     conn.close()

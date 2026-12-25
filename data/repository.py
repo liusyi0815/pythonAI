@@ -1,9 +1,11 @@
 # data/repository.py
 import sqlite3, json
+from datetime import date
 from pathlib import Path
 
 DB_PATH = "data/users.db"
 RECIPE_PATH = "data/recipes.json"
+EXPIRING_DAYS = 3   # 剩幾天以內算「快過期」
 
 class UserRepo:
     def get(self, user_id: int) -> dict:
@@ -48,6 +50,47 @@ class HistoryRepo:
                 DELETE FROM history
                 WHERE user_id=? AND id=?
             """, (user_id, history_id))
+            return cursor.rowcount > 0
+
+class FridgeRepo:
+    def add(self, user_id: int, name: str, quantity: str, expires_on: date | None):
+        with sqlite3.connect(DB_PATH) as conn:
+            conn.execute("""
+                INSERT INTO fridge (user_id, name, quantity, expires_on)
+                VALUES (?, ?, ?, ?)
+            """, (user_id, name, quantity, expires_on.isoformat() if expires_on else None))
+
+    def get_all(self, user_id: int) -> list[dict]:
+        """快到期的在前，沒設定到期日的在最後；days_left 為負數代表已過期。"""
+        with sqlite3.connect(DB_PATH) as conn:
+            conn.row_factory = sqlite3.Row
+            rows = conn.execute("""
+                SELECT id, name, quantity, expires_on
+                FROM fridge
+                WHERE user_id=?
+                ORDER BY expires_on IS NULL, expires_on, id
+            """, (user_id,)).fetchall()
+        items = [dict(r) for r in rows]
+        for item in items:
+            item["quantity"] = item["quantity"] or ""
+            item["days_left"] = (
+                (date.fromisoformat(item["expires_on"]) - date.today()).days
+                if item["expires_on"] else None
+            )
+        return items
+
+    def get_expiring(self, user_id: int) -> list[dict]:
+        """快過期但還沒過期的食材。已過期的不算，不鼓勵拿來煮。"""
+        return [
+            item for item in self.get_all(user_id)
+            if item["days_left"] is not None and 0 <= item["days_left"] <= EXPIRING_DAYS
+        ]
+
+    def delete(self, user_id: int, item_id: int) -> bool:
+        with sqlite3.connect(DB_PATH) as conn:
+            cursor = conn.execute(
+                "DELETE FROM fridge WHERE user_id=? AND id=?", (user_id, item_id)
+            )
             return cursor.rowcount > 0
 
 class RecipeRepo:

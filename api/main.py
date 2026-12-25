@@ -2,7 +2,7 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from data.database import init_db
-from api.routes import recognize, recommend, profile, history
+from api.routes import recognize, recommend, profile, history, fridge
 from api.dependencies import get_recognizer, get_predictor
 
 @asynccontextmanager
@@ -25,6 +25,7 @@ app.include_router(recognize.router)
 app.include_router(recommend.router)
 app.include_router(profile.router)
 app.include_router(history.router)
+app.include_router(fridge.router)
 
 # 本機啟動
 if __name__ == "__main__":

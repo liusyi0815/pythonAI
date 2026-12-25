@@ -35,10 +35,12 @@ def recipe_to_markdown(recipe: dict, idx: int) -> str:
         f"{i + 1}. {step}" for i, step in enumerate(recipe.get("steps", []))
     )
     tags = " ".join(f"`{tag}`" for tag in recipe.get("tags", []))
+    expiring = recipe.get("uses_expiring", [])
+    expiring_line = f"\n\n⏰ 會用掉快過期的：{'、'.join(expiring)}" if expiring else ""
 
     return f"""
 ## {recipe.get('emoji', '')} {recipe['name']}
-{stars} 食材符合度：{recipe.get('match_ratio', 0) * 100:.0f}%
+{stars} 食材符合度：{recipe.get('match_ratio', 0) * 100:.0f}%{expiring_line}
 
 | 項目 | 數值 |
 |------|------|
@@ -61,6 +63,24 @@ def recipe_to_markdown(recipe: dict, idx: int) -> str:
 ### 做法
 {step_lines}
 """
+
+
+def fridge_status(days_left: int | None) -> str:
+    if days_left is None:
+        return "未設定到期日"
+    if days_left < 0:
+        return f"⚠️ 已過期 {-days_left} 天"
+    if days_left == 0:
+        return "⏰ 今天到期"
+    return f"⏰ 剩 {days_left} 天" if days_left <= 3 else f"剩 {days_left} 天"
+
+
+def fridge_to_dataframe(items: list[dict]) -> list[list]:
+    """Convert API fridge items into rows for a Gradio Dataframe."""
+    return [
+        [item["name"], item["quantity"], item["expires_on"] or "", fridge_status(item["days_left"])]
+        for item in items
+    ]
 
 
 def history_to_dataframe(items: list[dict]) -> list[list]:

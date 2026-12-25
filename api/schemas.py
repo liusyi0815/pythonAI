@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Optional
 
 from pydantic import BaseModel
@@ -45,6 +46,7 @@ class RecipeResult(BaseModel):
     match_ratio: float
     missing_ingredients: list[ShoppingItem] = []
     seasonings: list[str] = []
+    uses_expiring: list[str] = []
 
 
 class RecommendResponse(BaseModel):
@@ -66,6 +68,24 @@ class ProfileResponse(BaseModel):
     goal: str
     allergies: list[str]
     servings: int
+
+
+class AddFridgeRequest(BaseModel):
+    user_id: int
+    items: list[str]
+    expires_on: Optional[date] = None
+
+
+class FridgeItem(BaseModel):
+    id: int
+    name: str
+    quantity: str = ""
+    expires_on: Optional[str] = None
+    days_left: Optional[int] = None
+
+
+class FridgeResponse(BaseModel):
+    items: list[FridgeItem]
 
 
 class SaveHistoryRequest(BaseModel):
