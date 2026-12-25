@@ -6,6 +6,11 @@ import html
 import re
 import os         
 import base64 
+import sys
+
+# 直接執行 python ui/app.py 時，讓 Python 找得到專案根目錄的 ui、models
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import gradio as gr
 from models.recommender.ingredients import split_ingredients
 from ui.api_client import client, error_text
