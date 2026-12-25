@@ -43,6 +43,14 @@ def load_ingredient_vocab(path: Path = VOCAB_PATH) -> dict[str, int]:
         return json.load(f)
 
 
+def find_known(name: str, vocab: dict[str, int]) -> str | None:
+    """詞彙表裡對應的名稱；沒有細項時退回統稱（五花肉 → 豬肉），都沒有則回傳 None。"""
+    if name in vocab:
+        return name
+    parent = PARENTS.get(name)
+    return parent if parent in vocab else None
+
+
 def tokenize_ingredients(
     ingredients: list[str],
     vocab: dict[str, int] | None = None,
@@ -50,7 +58,6 @@ def tokenize_ingredients(
 ) -> list[int]:
     vocab = vocab or load_ingredient_vocab()
     # 調味料與不認得的食材直接略過，不佔位置
-    ids = [
-        vocab[name] for name in main_ingredients(ingredients) if name in vocab
-    ][:max_len]
+    known = [find_known(name, vocab) for name in main_ingredients(ingredients)]
+    ids = [vocab[name] for name in dict.fromkeys(known) if name][:max_len]
     return ids + [0] * (max_len - len(ids))

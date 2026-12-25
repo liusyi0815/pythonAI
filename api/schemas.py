@@ -27,6 +27,11 @@ class NutritionInfo(BaseModel):
     gi_index: Optional[int] = None
 
 
+class ShoppingItem(BaseModel):
+    name: str
+    amount: str = ""
+
+
 class RecipeResult(BaseModel):
     id: str
     name: str
@@ -38,11 +43,14 @@ class RecipeResult(BaseModel):
     optional_ingredients: list[str]
     steps: list[str]
     match_ratio: float
+    missing_ingredients: list[ShoppingItem] = []
+    seasonings: list[str] = []
 
 
 class RecommendResponse(BaseModel):
     recipes: list[RecipeResult]
     profile_used: dict
+    message: str = ""
 
 
 class ProfileUpdateRequest(BaseModel):

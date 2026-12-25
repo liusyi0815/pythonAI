@@ -141,12 +141,14 @@ _CANONICAL = {alias: name for name, aliases in ALIASES.items() for alias in alia
 def split_amount(text: str) -> tuple[str, str]:
     """拆開名稱與份量：'馬鈴薯 300克[食材]' → ('馬鈴薯', '300克')"""
     text = re.sub(r"\[.*$", "", str(text)).replace("]", "")   # [調味料] 之類的備註
-    text = re.sub(r"[（(].*?[）)]", "", text).strip()          # （乾或新鮮）之類的說明
-    text = text.replace("XO 醬", "XO醬")
+    text = text.replace("XO 醬", "XO醬").strip()
     found = _AMOUNT.search(text)
-    if not found:
-        return text.strip(" :："), ""
-    return text[:found.start()].strip(" :："), found.group().strip()
+    name = text[:found.start()] if found else text
+    amount = found.group().strip() if found else ""
+    name = re.sub(r"[（(].*?[）)]", "", name)                  # （乾或新鮮）之類的說明
+    if amount in {"約", "一", "各"}:                           # 原始資料缺了數量
+        amount = ""
+    return name.strip(" :："), amount
 
 
 def parse_ingredients(text: str) -> list[str]:
@@ -202,3 +204,35 @@ def usage_ratio(owned: list[str], recipe_items: list[str]) -> float:
         return 0.0
     used = main_ingredients(recipe_items)
     return round(sum(is_covered(item, used) for item in have) / len(have), 2)
+
+
+def missing_ingredients(required: list[str], owned: list[str]) -> list[dict]:
+    """買菜清單：還缺的主要食材與份量。同一種食材只列一次，份量以「+」相連。"""
+    have = main_ingredients(owned)
+    missing: dict[tuple, dict] = {}
+    for item in required:
+        names = parse_ingredients(item)
+        lacking = [
+            name for name in names
+            if name not in SEASONINGS and not is_covered(name, have)
+        ]
+        if not lacking:
+            continue
+        text, amount = split_amount(item)
+        entry = missing.setdefault(tuple(lacking), {
+            "name": text if len(names) == 1 else "、".join(lacking),
+            "amount": "",
+        })
+        if amount:
+            entry["amount"] = f"{entry['amount']} + {amount}" if entry["amount"] else amount
+    return list(missing.values())
+
+
+def required_seasonings(required: list[str]) -> list[str]:
+    """這道菜用到的調味料（不含水），提醒使用者確認家裡有沒有。"""
+    result = []
+    for item in required:
+        for name in parse_ingredients(item):
+            if name in SEASONINGS and name not in {"水", "冷水", "熱水"} and name not in result:
+                result.append(name)
+    return result

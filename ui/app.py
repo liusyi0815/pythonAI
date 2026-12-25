@@ -144,6 +144,13 @@ body, .gradio-container {
     border-radius: 12px !important;
 }
 
+/* 料理標籤：深色模式的預設底色是黑色，會和黑字疊在一起 */
+.gradio-container .prose :not(pre) > code {
+    background: #FFF3D0 !important;
+    color: #254f81 !important;
+    border: 1px solid #FFCE39 !important;
+}
+
 /* ====== HTML 卡片 ====== */
 .gr-html, .gr-html div, .gr-html h4, .gr-html p,
 .prose h4, .prose p {
@@ -521,10 +528,14 @@ def generate_menu(ingredient_str: str):
         recipes = result["recipes"]
         profile = result["profile_used"]
         if not recipes:
-            return "目前找不到適合的推薦菜單，請調整食材或個人化設定。", "", ""
+            message = result.get("message") or "目前找不到適合的推薦菜單，請調整食材或個人化設定。"
+            return message, "", ""
         profile_note = (
-            f"> 使用設定：{profile['diet']}，目標：{profile['goal']}，"
+            f"> 使用設定：{profile['diet']}，目標：{profile['goal']}\n\n"
         )
+        # 部分食材不認得時，在菜單上方提醒
+        if result.get("message"):
+            profile_note = f"> ⚠️ {result['message']}\n>\n" + profile_note
         # 加上獎牌排名
         medals = ["🥇 至尊料理", "🥈 絕品料理", "🥉 佳品料理"]
         outputs = []
@@ -552,7 +563,7 @@ def save_recipe(recipe_md: str, recipe_idx: int, ingredient_str: str):
         )
         display_name = re.sub(r"^##\s+", "", name_line).strip()
         if not display_name:
-            display_name = "未命名菜單"
+            return "目前沒有可儲存的菜單"   # 畫面上是提示訊息，不是菜單
         recipe_id = f"recipe_{abs(hash(display_name)) % 10000:04d}"
         client.save_history(USER_ID, recipe_id, display_name)
         return f"✅ 已收錄：{display_name}"
