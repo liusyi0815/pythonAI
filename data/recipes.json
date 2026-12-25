@@ -39,7 +39,8 @@
       "加入番茄拌炒出汁，倒回雞蛋，加鹽調味"
     ],
     "time_min": 15,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主菜"
   },
   {
     "id": "recipe_404",
@@ -90,7 +91,8 @@
       "瀝乾多餘水分，加入調味醬料，充分攪拌後放入冰箱1小時，即可食用。"
     ],
     "time_min": 10,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "配菜"
   },
   {
     "id": "recipe_002",
@@ -131,7 +133,8 @@
       "大火快炒青菜，加鹽調味起鍋"
     ],
     "time_min": 8,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "配菜"
   },
   {
     "id": "recipe_003",
@@ -171,7 +174,8 @@
       "另起鍋煮麵，撈起後加入湯頭與肉片"
     ],
     "time_min": 20,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_004",
@@ -212,7 +216,8 @@
       "擺盤，淋上少量橄欖油與鹽"
     ],
     "time_min": 12,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "配菜"
   },
   {
     "id": "recipe_005",
@@ -253,7 +258,8 @@
       "小火煮5分鐘至濃稠，可加蜂蜜調味"
     ],
     "time_min": 10,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "早餐"
   },
   {
     "id": "recipe_006",
@@ -293,7 +299,8 @@
       "小火慢燉20分鐘，淋在白飯上"
     ],
     "time_min": 30,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_e3ab234e",
@@ -337,7 +344,8 @@
       "依序加入椰子糖、羅望子醬及魚露調味即可。"
     ],
     "time_min": 40,
-    "servings_base": 4
+    "servings_base": 4,
+    "course": "主菜"
   },
   {
     "id": "recipe_8cd04802",
@@ -385,7 +393,8 @@
       "待電鍋第二次開關跳起後，加入枸杞，即可起鍋。"
     ],
     "time_min": 40,
-    "servings_base": 4
+    "servings_base": 4,
+    "course": "湯品"
   },
   {
     "id": "recipe_e7f0173c",
@@ -444,7 +453,8 @@
       "加入三大匙糖，混拌至糖融化後，加入一大匙檸檬、半大匙糯米醋調味，最後加入切好的蒜、紅蔥頭、辣椒，拌勻後放入冰箱至少半小時即可食用。"
     ],
     "time_min": 40,
-    "servings_base": 4
+    "servings_base": 4,
+    "course": "主食"
   },
   {
     "id": "recipe_ce139df5",
@@ -489,7 +499,8 @@
       "放入苦瓜蓋鍋悶3分鐘，加入鹽、雞粉調味撒上蔥末就完成"
     ],
     "time_min": 40,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_d8ff02a4",
@@ -535,7 +546,8 @@
       "一鍋到底家常菜懶人包\nhttps://tinyurl.com/yadxb7p8"
     ],
     "time_min": 40,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_7437b282",
@@ -576,7 +588,8 @@
       "11.起鍋盛盤(碗)；美味上桌!"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_6f45f632",
@@ -612,7 +625,8 @@
       "把紅麴釀、醬油或魚露淋上去，也可以放點蔥段!!\n然後開吃!!"
     ],
     "time_min": 15,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "配菜"
   },
   {
     "id": "recipe_257d824c",
@@ -660,7 +674,8 @@
       "烏龍麵上放蘆筍、玉米筍、雞絲、溫泉蛋，再淋上胡麻醬汁，灑上一點海苔絲，食用時攪拌一下（可把溫泉蛋一起攪拌），搭配沾醬像日式拉麵沾麵的方式食用，很清爽、營養好吃哦～"
     ],
     "time_min": 40,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_9a76453f",
@@ -703,7 +718,8 @@
       "簡單營養好吃的早餐，搭配提神的咖啡，喜歡！"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "早餐"
   },
   {
     "id": "recipe_4a24afeb",
@@ -715,7 +731,9 @@
     "diet": [
       "omnivore"
     ],
-    "allergens": [],
+    "allergens": [
+      "gluten"
+    ],
     "nutrition": {
       "calories": 420,
       "protein_g": 38,
@@ -734,7 +752,8 @@
       "雞腿放入氣炸烤箱，設定180度13分鐘\n烤完第一次之後，翻面再加入喜歡的菇類\n設定180度10分鐘，時間到看起來有熟就可以吃了！"
     ],
     "time_min": 15,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_95d51429",
@@ -775,7 +794,11 @@
       "模具每個洞裡均勻的抹上剛剛預留無鹽奶油，洞口周圍也抹一圈，這樣比較好脫模。\n\n模具里倒入過篩好的麵糊，9分滿。\n\n送入烤箱180度烤35分鐘。（按照自家烤箱脾氣調整）"
     ],
     "time_min": 25,
-    "servings_base": 3
+    "servings_base": 3,
+    "course": "點心",
+    "festivals": [
+      "春節"
+    ]
   },
   {
     "id": "recipe_21d8216c",
@@ -817,7 +840,8 @@
       "淋上預先調好的「糖醋醬汁」，快速翻炒至醬汁濃稠，並撒上大蔥碎，蔥花變軟即可出鍋。"
     ],
     "time_min": 40,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_3a55b4c2",
@@ -856,7 +880,11 @@
       "模具里倒入過篩好的麵糊，9分滿。\n送入烤箱180度烤35分鐘。（按照自家烤箱脾氣調整）"
     ],
     "time_min": 25,
-    "servings_base": 3
+    "servings_base": 3,
+    "course": "點心",
+    "festivals": [
+      "春節"
+    ]
   },
   {
     "id": "veg_001",
@@ -903,7 +931,8 @@
       "勾薄芡即可上桌"
     ],
     "time_min": 20,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "veg_002",
@@ -946,7 +975,8 @@
       "最後放入鹽胡椒調味"
     ],
     "time_min": 10,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "配菜"
   },
   {
     "id": "veg_003",
@@ -990,7 +1020,8 @@
       "加入小白菜、蛋打成蛋花，鹽調味，最後加入香油即可"
     ],
     "time_min": 20,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "湯品"
   },
   {
     "id": "veg_004",
@@ -1034,7 +1065,8 @@
       "加豆瓣醬、醬油、糖，收乾即可"
     ],
     "time_min": 15,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "veg_005",
@@ -1079,7 +1111,8 @@
       "淋上醬汁、撒芝麻即可"
     ],
     "time_min": 5,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "配菜"
   },
   {
     "id": "veg_006",
@@ -1129,7 +1162,8 @@
       "加入米粉翻炒到湯汁收乾即完成"
     ],
     "time_min": 30,
-    "servings_base": 3
+    "servings_base": 3,
+    "course": "主食"
   },
   {
     "id": "veg_007",
@@ -1174,7 +1208,8 @@
       "最後加入解凍好的猴頭菇、高麗菜及鹽巴，煮至蔬菜軟熟即可"
     ],
     "time_min": 30,
-    "servings_base": 3
+    "servings_base": 3,
+    "course": "湯品"
   },
   {
     "id": "veg_008",
@@ -1217,7 +1252,8 @@
       "依個人喜好加入其他蔬菜即可"
     ],
     "time_min": 25,
-    "servings_base": 3
+    "servings_base": 3,
+    "course": "主菜"
   },
   {
     "id": "veg_009",
@@ -1267,7 +1303,8 @@
       "最後，淋上適量醬油膏、甜辣醬，再撒上白胡椒粉即完成"
     ],
     "time_min": 20,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "veg_010",
@@ -1310,7 +1347,8 @@
       "煮沸後轉小火，悶煮約 30 分鐘或至白菜軟爛即完成"
     ],
     "time_min": 45,
-    "servings_base": 4
+    "servings_base": 4,
+    "course": "配菜"
   },
   {
     "id": "veg_011",
@@ -1356,7 +1394,8 @@
       "最後以鹽巴和辣椒碎調整口味即完成"
     ],
     "time_min": 15,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "配菜"
   },
   {
     "id": "veg_012",
@@ -1396,7 +1435,8 @@
       "加入起司片融化，最後調味即可"
     ],
     "time_min": 45,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主食"
   },
   {
     "id": "veg_013",
@@ -1444,7 +1484,8 @@
       "倒入醬汁，小火收乾即可"
     ],
     "time_min": 15,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "veg_014",
@@ -1485,7 +1526,8 @@
       "下鍋小火煎至兩面金黃即可"
     ],
     "time_min": 15,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "早餐"
   },
   {
     "id": "recipe_7f4bdeb9",
@@ -1500,11 +1542,11 @@
       "egg"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 680,
+      "protein_g": 40,
+      "carb_g": 55,
+      "fat_g": 34,
+      "gi_index": 60,
       "_estimated": true
     },
     "required_ingredients": [
@@ -1529,7 +1571,8 @@
       "接著加入菠菜（菠菜熟很快），稍微攪拌一下，關火，調味….完成"
     ],
     "time_min": 40,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主食"
   },
   {
     "id": "recipe_e7b59041",
@@ -1564,7 +1607,8 @@
       "接著打入一顆蛋，先不要動，等到蛋邊緣出現微焦（代表蛋表面凝結定型了），就可以順利反面！\n\n煎至自己喜歡的熟度，即可盛盤"
     ],
     "time_min": 15,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "配菜"
   },
   {
     "id": "recipe_8f32d7b2",
@@ -1604,7 +1648,8 @@
       "翻炒均勻，然後蓋上鍋蓋轉中小火悶煮10分鐘讓肉入味，\n打開鍋蓋轉大火翻炒加入麻油和九層塔，翻炒將醬汁收乾就可以上桌了"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_ee74ebb8",
@@ -1637,7 +1682,8 @@
       "熱鍋倒油、蒜頭、鴻禧菇拌炒一下，再加入金針花、雞粉調味完整。"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "配菜"
   },
   {
     "id": "recipe_aeaecd8e",
@@ -1680,7 +1726,8 @@
       "熱油鍋放入紅蘿蔔絲炒香後，加入節瓜翻炒後將雞胸肉放入炒至斷生，使用鹽.雞粉.醬油調味完成"
     ],
     "time_min": 40,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_b44a1914",
@@ -1731,7 +1778,8 @@
       "鹹香有味太好吃了！\n雞肉軟嫩多汁、蔥味唇齒留香\n夏天簡單煮也可以吃的很好！"
     ],
     "time_min": 40,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主菜"
   },
   {
     "id": "recipe_39685495",
@@ -1776,7 +1824,8 @@
       "依序放入：\n蒜味辣鮪魚醬\n櫛瓜\n炒蛋\n最後可以再擠一點檸檬汁提亮整體風味。"
     ],
     "time_min": 40,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_9e3c6388",
@@ -1813,7 +1862,8 @@
       "煎一顆荷包蛋組合, 雞肉絲, 油蔥醬, 荷包蛋, 酸甜小黃瓜片"
     ],
     "time_min": 25,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_69e178e0",
@@ -1851,7 +1901,8 @@
       "將燜30分鐘後的雞胸肉撈起，剝成一條條，放小黃瓜、蒜末、一點辣椒、鹽巴、胡椒鹽、香油，抓一抓拌勻就完成✅"
     ],
     "time_min": 25,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "配菜"
   },
   {
     "id": "recipe_f567ef74",
@@ -1893,7 +1944,8 @@
       "180度先烤12分鐘\n轉200度烤3分鐘\n就可以出爐啦!!"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_dce6cd5e",
@@ -1934,7 +1986,8 @@
       "將肉放置手掌握拳擠出球狀，使用用湯匙挖起放入湯鍋中，待浮起再煮三至5分鐘就完成"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_74f03d80",
@@ -1976,7 +2029,8 @@
       "便當主菜：椒鹽腰果雞丁"
     ],
     "time_min": 25,
-    "servings_base": 3
+    "servings_base": 3,
+    "course": "主菜"
   },
   {
     "id": "recipe_a9701a44",
@@ -2016,7 +2070,8 @@
       "非常下飯，又好吃喔！"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_47bf7725",
@@ -2067,7 +2122,8 @@
       "完成。"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_b955006e",
@@ -2101,7 +2157,8 @@
       "小火煮約10分鐘就完成了\n起鍋前可稍轉大火一點收汁！"
     ],
     "time_min": 25,
-    "servings_base": 3
+    "servings_base": 3,
+    "course": "主菜"
   },
   {
     "id": "recipe_7ac4766c",
@@ -2143,7 +2200,8 @@
       "用剛剛煎蛋的鍋子把肉絲，蒜苗炒香加入茄汁鯖魚罐頭和鴨肉丸和高麗菜煮滾關火前加入鹽巴調味就完成了～超簡單又快速"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主食"
   },
   {
     "id": "recipe_6ae48abb",
@@ -2180,7 +2238,8 @@
       "將備好的酪梨、雞蛋以及優格放入碗中攪拌均勻；加入適當鹽巴及胡椒。完成美味可口的健康蛋白質沙拉🙌"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "配菜"
   },
   {
     "id": "recipe_bc639ad5",
@@ -2220,7 +2279,8 @@
       "便當主菜：燒肉醬去骨雞腿丁"
     ],
     "time_min": 25,
-    "servings_base": 3
+    "servings_base": 3,
+    "course": "主菜"
   },
   {
     "id": "recipe_24c142b4",
@@ -2263,7 +2323,8 @@
       "蔥爆雞胸肉"
     ],
     "time_min": 25,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主菜"
   },
   {
     "id": "recipe_304a9ec6",
@@ -2308,7 +2369,8 @@
       "將豬肉片放入拌勻即完成"
     ],
     "time_min": 40,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主菜"
   },
   {
     "id": "recipe_6b278d3b",
@@ -2347,7 +2409,8 @@
       "將之前炒好的牛肉放入一同翻炒，最後加入少許醬油在鍋邊增添鍋氣；起鍋前撒上蔥花上面鋪上2顆荷包蛋即可享用😋⋯⋯香"
     ],
     "time_min": 25,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_2db224c2",
@@ -2404,7 +2467,8 @@
       "自行再用鹽巴、現磨胡椒調味。IKEA湯裡有蒔蘿，我也加了～\n在台灣可用茴香代替"
     ],
     "time_min": 40,
-    "servings_base": 4
+    "servings_base": 4,
+    "course": "湯品"
   },
   {
     "id": "recipe_cd6d73d0",
@@ -2454,7 +2518,8 @@
       "調味起鍋　\n嚐嚐味道，加入鹽、香油與白胡椒調味即可上桌！"
     ],
     "time_min": 40,
-    "servings_base": 3
+    "servings_base": 3,
+    "course": "主菜"
   },
   {
     "id": "recipe_8aea5f17",
@@ -2495,7 +2560,8 @@
       "掀起你的頭蓋來～～～（笑）一次吃到兩種甜鹹口味，好驚喜又好滿足呢！！"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "點心"
   },
   {
     "id": "recipe_08f34b77",
@@ -2536,7 +2602,8 @@
       "切塊後盛盤，搭配醬料，完成！"
     ],
     "time_min": 25,
-    "servings_base": 3
+    "servings_base": 3,
+    "course": "主食"
   },
   {
     "id": "recipe_c96d1c9f",
@@ -2575,7 +2642,8 @@
       "碗中倒入苦茶油跟醬油，再將煮好的食材放入，慢慢將半熟蛋滑入就大功告成囉!!"
     ],
     "time_min": 25,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_b25f4868",
@@ -2616,7 +2684,8 @@
       "美味好吃麵就可以開吃囉!!"
     ],
     "time_min": 25,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_8640f4f3",
@@ -2658,7 +2727,8 @@
       "倒入碗中攪拌均勻就可以享用囉~~"
     ],
     "time_min": 25,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_b7eecffd",
@@ -2702,7 +2772,8 @@
       "盛碗後加入烏醋就更美味囉~~"
     ],
     "time_min": 25,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_5d77630c",
@@ -2740,7 +2811,8 @@
       "蒸蛋液放入電鍋，碗上面放2根筷子再蓋一個盤子"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "配菜"
   },
   {
     "id": "recipe_af4e4aa4",
@@ -2794,7 +2866,8 @@
       "盛盤, 完成."
     ],
     "time_min": 40,
-    "servings_base": 10
+    "servings_base": 10,
+    "course": "主食"
   },
   {
     "id": "recipe_4bf7f8c1",
@@ -2838,7 +2911,8 @@
       "簡單完成的懶人早餐。"
     ],
     "time_min": 40,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "早餐"
   },
   {
     "id": "recipe_dd7dfda2",
@@ -2887,7 +2961,8 @@
       "料沉在碗底，看著飯友如此捧場，挺開心的~~"
     ],
     "time_min": 25,
-    "servings_base": 4
+    "servings_base": 4,
+    "course": "主食"
   },
   {
     "id": "recipe_d9ef7036",
@@ -2938,7 +3013,8 @@
       "●最後再灑上（白胡椒粉、五香粉、鹽、黑胡椒粒香氣材料分兩次撒，撒了翻拌再撒剩下的），也是學鹹酥雞攤灑粉很誠懇的這面撒完翻面也灑，豪邁的誘人的香氣。"
     ],
     "time_min": 40,
-    "servings_base": 4
+    "servings_base": 4,
+    "course": "主菜"
   },
   {
     "id": "recipe_8dd11f56",
@@ -2988,7 +3064,8 @@
       "將滷湯中吸飽精華的夾心肉、紅白蘿蔔塊、軟嫩豆乾與海帶片優雅夾出。仿照經典麵食的擺盤，將豐富食材紅、白、褐、綠相間地整齊鋪排在碗中的麵條上。最後澆入 3 大匙濃郁回甘的九味發酵滷汁 作為湯底，讓每一根Q彈的麵條都緊緊裹上醇厚中藥果香，完成！"
     ],
     "time_min": 40,
-    "servings_base": 3
+    "servings_base": 3,
+    "course": "主食"
   },
   {
     "id": "recipe_39ccb61f",
@@ -3030,7 +3107,8 @@
       "將雞湯中的苦瓜、鳳梨渣與軟嫩的雞大腿排優雅地夾出。仿照日式拉麵的精緻視覺，將食材層次橫切、整齊地擺放在碗中的麵條上。最後澆入 3 大匙溫潤純淨的精華雞湯 作為湯底，讓每一根麵條都吸附飽滿的麻油雞風味酒香，美味完成！"
     ],
     "time_min": 25,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_539a31d0",
@@ -3082,7 +3160,8 @@
       "使用統一好勁道家常麵條做的乾拌麵，快速完成！"
     ],
     "time_min": 40,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "recipe_70c9f22c",
@@ -3124,7 +3203,8 @@
       "鍋中加入少許油，放入瀝乾的米粉。倒入新加坡炒米粉料理包，加入約 50ml的清水（避免米粉燒焦）。用筷子輕輕翻炒均勻，讓米粉均勻上色吸附醬汁。當水分收乾至八分時，加入剛剛炒好的備料快速翻炒均勻，加入辣椒絲、香菜點綴即可關火出鍋。😋"
     ],
     "time_min": 40,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主食"
   },
   {
     "id": "recipe_f5a8a23e",
@@ -3162,7 +3242,8 @@
       "烤箱先預熱上下220烤30分鐘"
     ],
     "time_min": 25,
-    "servings_base": 6
+    "servings_base": 6,
+    "course": "點心"
   },
   {
     "id": "recipe_e2f24d38",
@@ -3199,7 +3280,8 @@
       "起鍋前撒入少許胡椒、蔥花快速拌炒即可盛盤上桌🫶"
     ],
     "time_min": 25,
-    "servings_base": 2
+    "servings_base": 2,
+    "course": "主菜"
   },
   {
     "id": "recipe_9e26f4b1",
@@ -3239,7 +3321,8 @@
       "美味上桌~~"
     ],
     "time_min": 25,
-    "servings_base": 1
+    "servings_base": 1,
+    "course": "主食"
   },
   {
     "id": "leftover_062",
@@ -3256,11 +3339,11 @@
       "egg"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 680,
+      "protein_g": 40,
+      "carb_g": 55,
+      "fat_g": 34,
+      "gi_index": 60,
       "_estimated": true
     },
     "required_ingredients": [
@@ -3286,7 +3369,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "主食"
   },
   {
     "id": "leftover_063",
@@ -3303,11 +3387,11 @@
       "egg"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 770,
+      "protein_g": 32,
+      "carb_g": 92,
+      "fat_g": 29,
+      "gi_index": 65,
       "_estimated": true
     },
     "required_ingredients": [
@@ -3332,7 +3416,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "主食"
   },
   {
     "id": "leftover_064",
@@ -3350,11 +3435,11 @@
       "gluten"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 720,
+      "protein_g": 28,
+      "carb_g": 105,
+      "fat_g": 21,
+      "gi_index": 70,
       "_estimated": true
     },
     "required_ingredients": [
@@ -3381,7 +3466,11 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "主食",
+    "festivals": [
+      "春節"
+    ]
   },
   {
     "id": "leftover_065",
@@ -3398,11 +3487,11 @@
       "seafood"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 360,
+      "protein_g": 17,
+      "carb_g": 15,
+      "fat_g": 26,
+      "gi_index": 35,
       "_estimated": true
     },
     "required_ingredients": [
@@ -3431,7 +3520,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "主菜"
   },
   {
     "id": "leftover_066",
@@ -3449,11 +3539,12 @@
     ],
     "allergens": [],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
+      "calories": 200,
+      "protein_g": 1,
+      "carb_g": 51,
       "fat_g": 0,
-      "gi_index": 0
+      "gi_index": 55,
+      "_estimated": true
     },
     "required_ingredients": [
       "梅子片",
@@ -3476,7 +3567,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "點心"
   },
   {
     "id": "leftover_067",
@@ -3491,11 +3583,12 @@
     ],
     "allergens": [],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": 0
+      "calories": 270,
+      "protein_g": 18,
+      "carb_g": 24,
+      "fat_g": 12,
+      "gi_index": 40,
+      "_estimated": true
     },
     "required_ingredients": [
       "剩下的雞骨, 雞頭",
@@ -3515,7 +3608,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "湯品"
   },
   {
     "id": "leftover_068",
@@ -3532,11 +3626,11 @@
       "gluten"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 220,
+      "protein_g": 21,
+      "carb_g": 15,
+      "fat_g": 9,
+      "gi_index": 75,
       "_estimated": true
     },
     "required_ingredients": [
@@ -3556,7 +3650,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "主食"
   },
   {
     "id": "leftover_069",
@@ -3574,11 +3669,12 @@
       "dairy"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": 0
+      "calories": 440,
+      "protein_g": 9,
+      "carb_g": 44,
+      "fat_g": 26,
+      "gi_index": 70,
+      "_estimated": true
     },
     "required_ingredients": [
       "鮮奶",
@@ -3594,7 +3690,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "點心"
   },
   {
     "id": "leftover_070",
@@ -3612,11 +3709,12 @@
     ],
     "allergens": [],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
+      "calories": 100,
+      "protein_g": 1,
+      "carb_g": 23,
       "fat_g": 0,
-      "gi_index": 0
+      "gi_index": 55,
+      "_estimated": true
     },
     "required_ingredients": [
       "西瓜皮",
@@ -3636,7 +3734,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "點心"
   },
   {
     "id": "leftover_071",
@@ -3648,13 +3747,15 @@
     "diet": [
       "omnivore"
     ],
-    "allergens": [],
+    "allergens": [
+      "gluten"
+    ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 500,
+      "protein_g": 24,
+      "carb_g": 50,
+      "fat_g": 22,
+      "gi_index": 65,
       "_estimated": true
     },
     "required_ingredients": [
@@ -3682,7 +3783,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "主食"
   },
   {
     "id": "leftover_072",
@@ -3699,11 +3801,11 @@
       "gluten"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 520,
+      "protein_g": 15,
+      "carb_g": 61,
+      "fat_g": 24,
+      "gi_index": 70,
       "_estimated": true
     },
     "required_ingredients": [
@@ -3730,7 +3832,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "主食"
   },
   {
     "id": "leftover_073",
@@ -3747,11 +3850,11 @@
       "gluten"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 470,
+      "protein_g": 15,
+      "carb_g": 76,
+      "fat_g": 12,
+      "gi_index": 55,
       "_estimated": true
     },
     "required_ingredients": [
@@ -3778,7 +3881,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "主食"
   },
   {
     "id": "leftover_074",
@@ -3797,11 +3901,11 @@
       "egg"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 160,
+      "protein_g": 10,
+      "carb_g": 4,
+      "fat_g": 12,
+      "gi_index": 25,
       "_estimated": true
     },
     "required_ingredients": [
@@ -3820,7 +3924,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "配菜"
   },
   {
     "id": "leftover_075",
@@ -3838,11 +3943,11 @@
       "egg"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 150,
+      "protein_g": 9,
+      "carb_g": 5,
+      "fat_g": 10,
+      "gi_index": 15,
       "_estimated": true
     },
     "required_ingredients": [
@@ -3865,7 +3970,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "配菜"
   },
   {
     "id": "leftover_076",
@@ -3883,11 +3989,11 @@
       "egg"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 200,
+      "protein_g": 12,
+      "carb_g": 13,
+      "fat_g": 12,
+      "gi_index": 15,
       "_estimated": true
     },
     "required_ingredients": [
@@ -3908,7 +4014,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "配菜"
   },
   {
     "id": "leftover_077",
@@ -3955,7 +4062,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "主菜"
   },
   {
     "id": "leftover_078",
@@ -3972,11 +4080,11 @@
       "dairy"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 310,
+      "protein_g": 10,
+      "carb_g": 24,
+      "fat_g": 20,
+      "gi_index": 45,
       "_estimated": true
     },
     "required_ingredients": [
@@ -4021,7 +4129,11 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "湯品",
+    "festivals": [
+      "聖誕節"
+    ]
   },
   {
     "id": "leftover_079",
@@ -4040,11 +4152,11 @@
       "gluten"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": null,
+      "calories": 460,
+      "protein_g": 19,
+      "carb_g": 35,
+      "fat_g": 26,
+      "gi_index": 65,
       "_estimated": true
     },
     "required_ingredients": [
@@ -4065,7 +4177,8 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "早餐"
   },
   {
     "id": "leftover_080",
@@ -4085,11 +4198,12 @@
       "gluten"
     ],
     "nutrition": {
-      "calories": 0,
-      "protein_g": 0,
-      "carb_g": 0,
-      "fat_g": 0,
-      "gi_index": 0
+      "calories": 350,
+      "protein_g": 6,
+      "carb_g": 64,
+      "fat_g": 8,
+      "gi_index": 60,
+      "_estimated": true
     },
     "required_ingredients": [
       "地瓜",
@@ -4109,6 +4223,2087 @@
     ],
     "time_min": 30,
     "servings_base": 2,
-    "source": "剩食料理"
+    "source": "剩食料理",
+    "course": "點心"
+  },
+  {
+    "id": "fest_001",
+    "name": "清蒸鱸魚",
+    "emoji": "🐟",
+    "tags": [
+      "春節",
+      "年菜"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "gluten",
+      "seafood"
+    ],
+    "nutrition": {
+      "calories": 130,
+      "protein_g": 17,
+      "carb_g": 2,
+      "fat_g": 6,
+      "gi_index": 20
+    },
+    "required_ingredients": [
+      "鱸魚 1尾（約600克）",
+      "薑 20克",
+      "蔥 2根",
+      "醬油 2大匙",
+      "米酒 1大匙",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [
+      "香菜 少許"
+    ],
+    "steps": [
+      "鱸魚洗淨擦乾，兩面各劃兩刀，抹上米酒並鋪上薑片",
+      "蒸鍋水滾後放入魚，大火蒸 10～12 分鐘，蒸到魚肉可以輕鬆撥開",
+      "倒掉盤中蒸出的水，鋪上蔥絲，淋上醬油",
+      "把油燒熱，淋在蔥絲上逼出香氣即可"
+    ],
+    "time_min": 25,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "主菜",
+    "festivals": [
+      "春節"
+    ]
+  },
+  {
+    "id": "fest_002",
+    "name": "臘味蘿蔔糕",
+    "emoji": "🥮",
+    "tags": [
+      "春節",
+      "年菜",
+      "主食"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "seafood"
+    ],
+    "nutrition": {
+      "calories": 330,
+      "protein_g": 9,
+      "carb_g": 51,
+      "fat_g": 10,
+      "gi_index": 80
+    },
+    "required_ingredients": [
+      "白蘿蔔 1條（約900克）",
+      "在來米粉 300克",
+      "香腸 2條",
+      "乾香菇 5朵",
+      "蝦米 20克",
+      "紅蔥頭 3瓣",
+      "鹽 1小匙",
+      "白胡椒粉 少許",
+      "油 2大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "乾香菇和蝦米泡軟切丁，香腸切丁，白蘿蔔刨絲",
+      "熱鍋加油，炒香紅蔥頭、香菇、蝦米和香腸",
+      "加入蘿蔔絲炒軟，用鹽和白胡椒粉調味",
+      "在來米粉加水調成粉漿，倒入鍋中小火拌到濃稠",
+      "倒入抹油的模具，大火蒸約 60 分鐘，筷子插入不沾黏即可",
+      "放涼後切片，煎到兩面金黃"
+    ],
+    "time_min": 90,
+    "servings_base": 6,
+    "source": "自編",
+    "course": "主食",
+    "festivals": [
+      "春節"
+    ]
+  },
+  {
+    "id": "fest_003",
+    "name": "長年菜雞湯",
+    "emoji": "🍲",
+    "tags": [
+      "春節",
+      "年菜",
+      "暖身",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [],
+    "nutrition": {
+      "calories": 360,
+      "protein_g": 29,
+      "carb_g": 7,
+      "fat_g": 25,
+      "gi_index": 15
+    },
+    "required_ingredients": [
+      "芥菜 1顆（約600克）",
+      "雞腿肉 600克",
+      "薑 30克",
+      "米酒 2大匙",
+      "鹽 1小匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "雞腿肉切塊，汆燙後洗淨",
+      "芥菜剝開洗淨，汆燙一下去除苦味",
+      "雞肉和薑片放入鍋中，加水和米酒，煮滾後轉小火燉 25 分鐘",
+      "加入芥菜再煮 10 分鐘，加鹽調味"
+    ],
+    "time_min": 50,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "湯品",
+    "festivals": [
+      "春節"
+    ]
+  },
+  {
+    "id": "fest_004",
+    "name": "十香菜",
+    "emoji": "🥗",
+    "tags": [
+      "春節",
+      "年菜",
+      "素食"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "gluten",
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 150,
+      "protein_g": 10,
+      "carb_g": 11,
+      "fat_g": 8,
+      "gi_index": 30
+    },
+    "required_ingredients": [
+      "黃豆芽 300克",
+      "豆干 200克",
+      "紅蘿蔔 1條",
+      "黑木耳 100克",
+      "芹菜 150克",
+      "乾香菇 6朵",
+      "薑 15克",
+      "醬油 2大匙",
+      "麻油 1大匙",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "乾香菇泡軟，和豆干、紅蘿蔔、黑木耳、薑一起切絲，芹菜切段",
+      "熱鍋加油，炒香薑絲和香菇，再加入豆干炒到微黃",
+      "加入紅蘿蔔、黑木耳和黃豆芽翻炒到熟",
+      "加入芹菜和醬油拌炒，起鍋前淋上麻油，冷熱都好吃"
+    ],
+    "time_min": 35,
+    "servings_base": 6,
+    "source": "自編",
+    "course": "配菜",
+    "festivals": [
+      "春節"
+    ]
+  },
+  {
+    "id": "fest_005",
+    "name": "素食豆腐獅子頭",
+    "emoji": "🥬",
+    "tags": [
+      "春節",
+      "年菜",
+      "素食"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "nutrition": {
+      "calories": 300,
+      "protein_g": 15,
+      "carb_g": 32,
+      "fat_g": 14,
+      "gi_index": 50
+    },
+    "required_ingredients": [
+      "板豆腐 400克",
+      "大白菜 400克",
+      "乾香菇 5朵",
+      "紅蘿蔔 50克",
+      "薑 10克",
+      "太白粉 4大匙",
+      "醬油 2大匙",
+      "白胡椒粉 少許",
+      "油 2大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "板豆腐用重物壓 20 分鐘出水，再壓成泥",
+      "香菇泡軟，和紅蘿蔔、薑一起切碎，拌入豆腐泥、太白粉和白胡椒粉",
+      "捏成丸子，煎到表面金黃",
+      "大白菜鋪在鍋底，放上丸子，加入醬油和水，小火燜煮 15 分鐘"
+    ],
+    "time_min": 45,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "主菜",
+    "festivals": [
+      "春節"
+    ]
+  },
+  {
+    "id": "fest_006",
+    "name": "高麗菜豬肉水餃",
+    "emoji": "🥟",
+    "tags": [
+      "春節",
+      "冬至",
+      "年菜",
+      "高蛋白",
+      "主食"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "gluten",
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 550,
+      "protein_g": 30,
+      "carb_g": 64,
+      "fat_g": 19,
+      "gi_index": 55
+    },
+    "required_ingredients": [
+      "水餃皮 40張",
+      "豬絞肉 400克",
+      "高麗菜 300克",
+      "蔥 3根",
+      "薑 10克",
+      "醬油 2大匙",
+      "香油 1大匙",
+      "鹽 1小匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "高麗菜切碎，加鹽抓醃 10 分鐘後擠乾水分",
+      "豬絞肉加入醬油攪拌到有黏性，再拌入高麗菜、蔥花、薑末和香油",
+      "取水餃皮包入餡料，邊緣沾水捏緊",
+      "水滾後下鍋，煮滾後加冷水，重複三次，煮到水餃浮起、內餡熟透"
+    ],
+    "time_min": 60,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "主食",
+    "festivals": [
+      "春節",
+      "冬至"
+    ]
+  },
+  {
+    "id": "fest_007",
+    "name": "芝麻湯圓",
+    "emoji": "🍡",
+    "tags": [
+      "元宵節",
+      "甜點",
+      "素食",
+      "低鈉"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 380,
+      "protein_g": 6,
+      "carb_g": 54,
+      "fat_g": 15,
+      "gi_index": 80
+    },
+    "required_ingredients": [
+      "糯米粉 200克",
+      "黑芝麻粉 60克",
+      "糖 40克",
+      "油 2大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "黑芝麻粉、糖和油拌勻，冷凍 20 分鐘後搓成小球當內餡",
+      "糯米粉分次加入溫水，揉成不黏手的糰",
+      "取一小塊粉糰壓扁，包入芝麻餡後搓圓",
+      "水滾後下鍋，輕輕攪動避免黏鍋，浮起後再煮 1～2 分鐘"
+    ],
+    "time_min": 40,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "點心",
+    "festivals": [
+      "元宵節"
+    ]
+  },
+  {
+    "id": "fest_008",
+    "name": "鹹湯圓",
+    "emoji": "🍜",
+    "tags": [
+      "元宵節",
+      "冬至",
+      "暖身",
+      "主食"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "gluten",
+      "seafood"
+    ],
+    "nutrition": {
+      "calories": 390,
+      "protein_g": 18,
+      "carb_g": 55,
+      "fat_g": 10,
+      "gi_index": 75
+    },
+    "required_ingredients": [
+      "小湯圓 300克",
+      "豬肉絲 150克",
+      "茼蒿 200克",
+      "乾香菇 5朵",
+      "蝦米 10克",
+      "紅蔥頭 4瓣",
+      "醬油 1大匙",
+      "鹽 1/2小匙",
+      "白胡椒粉 少許",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "乾香菇和蝦米泡軟，香菇切絲，紅蔥頭切片",
+      "熱鍋加油，炒香紅蔥頭、香菇和蝦米，再加入豬肉絲炒熟",
+      "加入醬油和水煮滾，用鹽和白胡椒粉調味",
+      "另起一鍋水煮湯圓，浮起後撈到湯裡",
+      "加入茼蒿燙熟即可"
+    ],
+    "time_min": 30,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "主食",
+    "festivals": [
+      "元宵節",
+      "冬至"
+    ]
+  },
+  {
+    "id": "fest_009",
+    "name": "紅豆湯圓",
+    "emoji": "🍡",
+    "tags": [
+      "元宵節",
+      "冬至",
+      "甜點",
+      "暖身",
+      "素食",
+      "低鈉"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [],
+    "nutrition": {
+      "calories": 380,
+      "protein_g": 13,
+      "carb_g": 81,
+      "fat_g": 1,
+      "gi_index": 60
+    },
+    "required_ingredients": [
+      "紅豆 200克",
+      "小湯圓 300克",
+      "糖 60克"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "紅豆洗淨，泡水至少 4 小時",
+      "換水煮滾後轉小火，煮約 60 分鐘到紅豆鬆軟，再加糖調味",
+      "另起一鍋水煮湯圓，浮起後撈到紅豆湯裡"
+    ],
+    "time_min": 90,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "點心",
+    "festivals": [
+      "元宵節",
+      "冬至"
+    ]
+  },
+  {
+    "id": "fest_010",
+    "name": "麻油雞",
+    "emoji": "🍗",
+    "tags": [
+      "冬至",
+      "暖身",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 590,
+      "protein_g": 35,
+      "carb_g": 7,
+      "fat_g": 43,
+      "gi_index": 20
+    },
+    "required_ingredients": [
+      "雞腿肉 800克",
+      "老薑 80克",
+      "麻油 3大匙",
+      "米酒 600毫升",
+      "枸杞 1大匙",
+      "鹽 1/2小匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "老薑切片，用麻油小火慢慢煸到邊緣捲起",
+      "加入雞腿肉，炒到表面變色",
+      "倒入米酒和水，煮滾後轉小火煮 25 分鐘，開蓋煮久一點酒味會比較淡",
+      "加入枸杞和鹽，再煮 3 分鐘"
+    ],
+    "time_min": 45,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "主菜",
+    "festivals": [
+      "冬至"
+    ]
+  },
+  {
+    "id": "fest_011",
+    "name": "麻油薑燒菇菇湯",
+    "emoji": "🍄",
+    "tags": [
+      "冬至",
+      "暖身",
+      "素食",
+      "低鈉"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 210,
+      "protein_g": 12,
+      "carb_g": 14,
+      "fat_g": 13,
+      "gi_index": 20
+    },
+    "required_ingredients": [
+      "杏鮑菇 150克",
+      "鴻禧菇 1包",
+      "香菇 6朵",
+      "豆皮 100克",
+      "老薑 40克",
+      "麻油 2大匙",
+      "枸杞 1大匙",
+      "鹽 1/2小匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "老薑切片，用麻油小火煸香",
+      "加入切好的杏鮑菇、鴻禧菇和香菇，炒到出水變軟",
+      "加水煮滾，放入豆皮和枸杞，小火煮 10 分鐘",
+      "加鹽調味"
+    ],
+    "time_min": 25,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "湯品",
+    "festivals": [
+      "冬至"
+    ]
+  },
+  {
+    "id": "fest_012",
+    "name": "清明潤餅",
+    "emoji": "🌯",
+    "tags": [
+      "清明節",
+      "台式",
+      "高蛋白",
+      "主食"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "egg",
+      "gluten",
+      "peanut"
+    ],
+    "nutrition": {
+      "calories": 600,
+      "protein_g": 34,
+      "carb_g": 55,
+      "fat_g": 27,
+      "gi_index": 55
+    },
+    "required_ingredients": [
+      "潤餅皮 8張",
+      "豬肉絲 200克",
+      "雞蛋 3顆",
+      "高麗菜 400克",
+      "豆芽菜 200克",
+      "紅蘿蔔 1條",
+      "豆干 150克",
+      "花生粉 60克",
+      "蒜頭 3瓣",
+      "糖 1大匙",
+      "醬油 1大匙",
+      "油 2大匙"
+    ],
+    "optional_ingredients": [
+      "香菜 1把"
+    ],
+    "steps": [
+      "雞蛋打散煎成蛋皮，放涼切絲",
+      "高麗菜、紅蘿蔔和豆干切絲，分別炒熟；豆芽菜燙熟瀝乾",
+      "用醬油和蒜末把豬肉絲炒熟",
+      "花生粉和糖拌勻",
+      "攤開潤餅皮，先撒花生糖粉，再放上瀝乾的配料，捲緊即可"
+    ],
+    "time_min": 50,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "主食",
+    "festivals": [
+      "清明節"
+    ]
+  },
+  {
+    "id": "fest_013",
+    "name": "素食潤餅",
+    "emoji": "🌯",
+    "tags": [
+      "清明節",
+      "台式",
+      "素食",
+      "高蛋白",
+      "主食"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "gluten",
+      "peanut"
+    ],
+    "nutrition": {
+      "calories": 530,
+      "protein_g": 25,
+      "carb_g": 59,
+      "fat_g": 23,
+      "gi_index": 55
+    },
+    "required_ingredients": [
+      "潤餅皮 8張",
+      "豆干 250克",
+      "高麗菜 400克",
+      "豆芽菜 200克",
+      "紅蘿蔔 1條",
+      "乾香菇 5朵",
+      "花生粉 80克",
+      "糖 1大匙",
+      "醬油 1大匙",
+      "油 2大匙"
+    ],
+    "optional_ingredients": [
+      "香菜 1把"
+    ],
+    "steps": [
+      "乾香菇泡軟切絲，豆干、高麗菜和紅蘿蔔切絲",
+      "香菇和豆干用醬油炒香，高麗菜和紅蘿蔔炒熟，豆芽菜燙熟瀝乾",
+      "花生粉和糖拌勻",
+      "攤開潤餅皮，先撒花生糖粉，再放上瀝乾的配料，捲緊即可"
+    ],
+    "time_min": 45,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "主食",
+    "festivals": [
+      "清明節"
+    ]
+  },
+  {
+    "id": "fest_014",
+    "name": "粽香油飯（免包粽）",
+    "emoji": "🍙",
+    "tags": [
+      "端午節",
+      "台式",
+      "主食"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "egg",
+      "gluten",
+      "seafood"
+    ],
+    "nutrition": {
+      "calories": 640,
+      "protein_g": 20,
+      "carb_g": 85,
+      "fat_g": 25,
+      "gi_index": 85
+    },
+    "required_ingredients": [
+      "長糯米 500克",
+      "五花肉 250克",
+      "鹹蛋黃 4顆",
+      "乾香菇 6朵",
+      "蝦米 20克",
+      "紅蔥頭 5瓣",
+      "醬油 3大匙",
+      "米酒 1大匙",
+      "五香粉 少許",
+      "白胡椒粉 少許",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "長糯米泡水 2 小時後瀝乾，香菇和蝦米泡軟",
+      "熱鍋加油，炒香紅蔥頭、五花肉丁、香菇和蝦米",
+      "加入醬油、米酒、五香粉和白胡椒粉炒勻，再放入糯米拌炒",
+      "移到電鍋內鍋，加入蓋過米一半的水，擺上鹹蛋黃",
+      "外鍋加水蒸熟，跳起後燜 15 分鐘再拌鬆"
+    ],
+    "time_min": 60,
+    "servings_base": 5,
+    "source": "自編",
+    "course": "主食",
+    "festivals": [
+      "端午節"
+    ]
+  },
+  {
+    "id": "fest_015",
+    "name": "素食香菇油飯",
+    "emoji": "🍙",
+    "tags": [
+      "端午節",
+      "台式",
+      "素食",
+      "高蛋白",
+      "主食"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "gluten",
+      "peanut",
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 700,
+      "protein_g": 26,
+      "carb_g": 93,
+      "fat_g": 26,
+      "gi_index": 80
+    },
+    "required_ingredients": [
+      "長糯米 400克",
+      "豆干 250克",
+      "花生 100克",
+      "乾香菇 8朵",
+      "薑 20克",
+      "麻油 2大匙",
+      "醬油 3大匙",
+      "白胡椒粉 少許"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "長糯米泡水 2 小時後瀝乾，香菇泡軟切絲，花生先煮軟",
+      "用麻油煸香薑末，加入香菇和豆干丁炒香",
+      "加入醬油和白胡椒粉，再放入糯米和花生拌炒",
+      "移到電鍋內鍋，加入蓋過米一半的水，蒸熟後燜 15 分鐘再拌鬆"
+    ],
+    "time_min": 60,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "主食",
+    "festivals": [
+      "端午節"
+    ]
+  },
+  {
+    "id": "fest_016",
+    "name": "蜜汁烤肉拼盤",
+    "emoji": "🍖",
+    "tags": [
+      "中秋節",
+      "烤肉",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "gluten",
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 370,
+      "protein_g": 27,
+      "carb_g": 22,
+      "fat_g": 19,
+      "gi_index": 50
+    },
+    "required_ingredients": [
+      "梅花肉 500克",
+      "甜椒 1顆",
+      "洋菇 10朵",
+      "玉米 1根",
+      "烤肉醬 4大匙",
+      "蜂蜜 1大匙",
+      "白芝麻 1小匙"
+    ],
+    "optional_ingredients": [
+      "吐司 4片"
+    ],
+    "steps": [
+      "梅花肉切片，用烤肉醬醃 20 分鐘",
+      "甜椒切塊，玉米切段，洋菇洗淨",
+      "烤盤或烤網預熱，把肉片烤到全熟，蔬菜烤到微焦",
+      "肉片刷上蜂蜜再烤一下，撒上白芝麻"
+    ],
+    "time_min": 40,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "主菜",
+    "festivals": [
+      "中秋節"
+    ]
+  },
+  {
+    "id": "fest_017",
+    "name": "鋁箔奶油雙菇",
+    "emoji": "🍄",
+    "tags": [
+      "中秋節",
+      "烤肉",
+      "素食",
+      "低鈉"
+    ],
+    "diet": [
+      "omnivore",
+      "vegetarian",
+      "lacto"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "nutrition": {
+      "calories": 100,
+      "protein_g": 5,
+      "carb_g": 12,
+      "fat_g": 6,
+      "gi_index": 15
+    },
+    "required_ingredients": [
+      "金針菇 2包",
+      "洋菇 100克",
+      "奶油 20克",
+      "鹽 1/4小匙",
+      "黑胡椒 少許"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "金針菇切掉根部剝開，洋菇切片",
+      "把菇類放在鋁箔紙上，加入奶油、鹽和黑胡椒後包緊",
+      "烤架或 200 度烤箱烤約 12 分鐘，打開時小心蒸氣"
+    ],
+    "time_min": 20,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "配菜",
+    "festivals": [
+      "中秋節"
+    ]
+  },
+  {
+    "id": "fest_018",
+    "name": "味噌烤豆干蔬菜串",
+    "emoji": "🍢",
+    "tags": [
+      "中秋節",
+      "烤肉",
+      "素食",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "gluten",
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 300,
+      "protein_g": 23,
+      "carb_g": 29,
+      "fat_g": 11,
+      "gi_index": 40
+    },
+    "required_ingredients": [
+      "豆干 300克",
+      "杏鮑菇 2根",
+      "甜椒 1顆",
+      "櫛瓜 1條",
+      "玉米 1根",
+      "味噌 2大匙",
+      "味醂 1大匙",
+      "白芝麻 1小匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "豆干和蔬菜切成一口大小，用竹籤串起",
+      "味噌、味醂加少許水調成醬",
+      "烤到蔬菜變軟，刷上味噌醬再烤 3～5 分鐘，注意別烤焦",
+      "撒上白芝麻"
+    ],
+    "time_min": 35,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "主菜",
+    "festivals": [
+      "中秋節"
+    ]
+  },
+  {
+    "id": "fest_019",
+    "name": "迷迭香烤雞腿",
+    "emoji": "🍗",
+    "tags": [
+      "聖誕節",
+      "西式",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [],
+    "nutrition": {
+      "calories": 590,
+      "protein_g": 35,
+      "carb_g": 30,
+      "fat_g": 37,
+      "gi_index": 60
+    },
+    "required_ingredients": [
+      "雞腿肉 4隻（約1000克）",
+      "馬鈴薯 3顆",
+      "紅蘿蔔 1條",
+      "洋蔥 1顆",
+      "蒜頭 5瓣",
+      "迷迭香 2株",
+      "橄欖油 2大匙",
+      "鹽 1小匙",
+      "黑胡椒 少許"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "雞腿擦乾，抹上鹽、黑胡椒、迷迭香和一半的橄欖油，醃 20 分鐘",
+      "馬鈴薯、紅蘿蔔和洋蔥切塊，拌入蒜頭和剩下的橄欖油，鋪在烤盤上",
+      "放上雞腿，用預熱到 200 度的烤箱烤 40～45 分鐘",
+      "最厚的地方流出的肉汁清澈、沒有血水就完成了"
+    ],
+    "time_min": 70,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "主菜",
+    "festivals": [
+      "聖誕節"
+    ]
+  },
+  {
+    "id": "fest_020",
+    "name": "奶油南瓜濃湯",
+    "emoji": "🎃",
+    "tags": [
+      "聖誕節",
+      "西式",
+      "暖身",
+      "素食",
+      "低鈉"
+    ],
+    "diet": [
+      "omnivore",
+      "vegetarian",
+      "lacto"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "nutrition": {
+      "calories": 250,
+      "protein_g": 8,
+      "carb_g": 38,
+      "fat_g": 9,
+      "gi_index": 60
+    },
+    "required_ingredients": [
+      "南瓜 600克",
+      "馬鈴薯 1顆",
+      "牛奶 500毫升",
+      "奶油 20克",
+      "鹽 1/2小匙",
+      "黑胡椒 少許"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "南瓜和馬鈴薯去皮切塊，用奶油炒香",
+      "加水蓋過食材，煮 15 分鐘到軟",
+      "用果汁機打成泥，倒回鍋中",
+      "加入牛奶小火加熱，不要煮滾，加鹽和黑胡椒調味"
+    ],
+    "time_min": 35,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "湯品",
+    "festivals": [
+      "聖誕節"
+    ]
+  },
+  {
+    "id": "fest_021",
+    "name": "聖誕花圈沙拉",
+    "emoji": "🎄",
+    "tags": [
+      "聖誕節",
+      "西式",
+      "涼拌",
+      "素食",
+      "低鈉"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 190,
+      "protein_g": 5,
+      "carb_g": 15,
+      "fat_g": 14,
+      "gi_index": 25
+    },
+    "required_ingredients": [
+      "花椰菜 1顆",
+      "小番茄 15顆",
+      "生菜 200克",
+      "蘋果 1顆",
+      "核桃 40克",
+      "橄欖油 2大匙",
+      "檸檬汁 1大匙",
+      "鹽 1/4小匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "花椰菜切小朵燙熟，冰鎮後瀝乾",
+      "生菜沿著盤緣排成一圈，放上花椰菜、對切的小番茄和蘋果片",
+      "橄欖油、檸檬汁和鹽拌勻淋上，撒上核桃"
+    ],
+    "time_min": 20,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "配菜",
+    "festivals": [
+      "聖誕節"
+    ]
+  },
+  {
+    "id": "veg_015",
+    "name": "毛豆豆腐丼",
+    "emoji": "🍚",
+    "tags": [
+      "素食",
+      "高蛋白",
+      "主食"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "gluten",
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 740,
+      "protein_g": 36,
+      "carb_g": 109,
+      "fat_g": 18,
+      "gi_index": 60
+    },
+    "required_ingredients": [
+      "板豆腐 400克",
+      "毛豆 150克",
+      "白飯 2碗",
+      "海苔 1片",
+      "醬油 1.5大匙",
+      "味醂 1大匙",
+      "白芝麻 1小匙",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "板豆腐切片擦乾，毛豆煮熟",
+      "熱鍋加油，把豆腐煎到兩面金黃",
+      "加入醬油、味醂和少許水，煮到收汁",
+      "白飯鋪上豆腐和毛豆，撒上海苔絲和白芝麻"
+    ],
+    "time_min": 20,
+    "servings_base": 2,
+    "source": "自編",
+    "course": "主食"
+  },
+  {
+    "id": "veg_016",
+    "name": "番茄豆腐燉鷹嘴豆",
+    "emoji": "🍅",
+    "tags": [
+      "素食",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [],
+    "nutrition": {
+      "calories": 450,
+      "protein_g": 27,
+      "carb_g": 53,
+      "fat_g": 16,
+      "gi_index": 25
+    },
+    "required_ingredients": [
+      "鷹嘴豆 1罐（約400克）",
+      "板豆腐 300克",
+      "番茄 3顆",
+      "菠菜 150克",
+      "薑 10克",
+      "橄欖油 1大匙",
+      "鹽 1/2小匙",
+      "黑胡椒 少許"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "鷹嘴豆瀝乾沖洗，板豆腐和番茄切塊",
+      "用橄欖油炒香薑末，加入番茄炒到出汁",
+      "放入鷹嘴豆、豆腐和水，小火燉 15 分鐘",
+      "加入菠菜煮軟，用鹽和黑胡椒調味"
+    ],
+    "time_min": 30,
+    "servings_base": 2,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "veg_017",
+    "name": "照燒天貝丼",
+    "emoji": "🍱",
+    "tags": [
+      "素食",
+      "高蛋白",
+      "主食"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "nutrition": {
+      "calories": 810,
+      "protein_g": 41,
+      "carb_g": 110,
+      "fat_g": 25,
+      "gi_index": 60
+    },
+    "required_ingredients": [
+      "天貝 300克",
+      "花椰菜 200克",
+      "白飯 2碗",
+      "薑 10克",
+      "醬油 2大匙",
+      "味醂 2大匙",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "天貝切片，花椰菜切小朵燙熟",
+      "熱鍋加油，把天貝煎到兩面金黃",
+      "加入薑末、醬油、味醂和少許水，煮到醬汁濃稠",
+      "和花椰菜一起鋪在白飯上"
+    ],
+    "time_min": 25,
+    "servings_base": 2,
+    "source": "自編",
+    "course": "主食"
+  },
+  {
+    "id": "veg_018",
+    "name": "豆漿味噌豆腐鍋",
+    "emoji": "🍲",
+    "tags": [
+      "暖身",
+      "素食",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "nutrition": {
+      "calories": 400,
+      "protein_g": 30,
+      "carb_g": 46,
+      "fat_g": 12,
+      "gi_index": 35
+    },
+    "required_ingredients": [
+      "無糖豆漿 500毫升",
+      "板豆腐 300克",
+      "高麗菜 300克",
+      "金針菇 1包",
+      "玉米 1根",
+      "味噌 1.5大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "高麗菜切塊，玉米切段，加水煮 10 分鐘",
+      "放入板豆腐和金針菇煮熟",
+      "倒入豆漿轉小火，不要煮滾以免結塊",
+      "味噌用熱湯調開，熄火前拌入"
+    ],
+    "time_min": 25,
+    "servings_base": 2,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "veg_019",
+    "name": "藜麥毛豆沙拉",
+    "emoji": "🥗",
+    "tags": [
+      "涼拌",
+      "素食",
+      "高蛋白",
+      "低鈉",
+      "主食"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [],
+    "nutrition": {
+      "calories": 480,
+      "protein_g": 27,
+      "carb_g": 63,
+      "fat_g": 15,
+      "gi_index": 40
+    },
+    "required_ingredients": [
+      "藜麥 100克",
+      "毛豆 200克",
+      "鷹嘴豆 100克",
+      "小番茄 10顆",
+      "小黃瓜 1條",
+      "檸檬汁 2大匙",
+      "橄欖油 1大匙",
+      "鹽 1/8小匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "藜麥洗淨，加兩倍的水煮 15 分鐘，燜 5 分鐘後放涼",
+      "毛豆煮熟，鷹嘴豆瀝乾，小番茄和小黃瓜切丁",
+      "所有材料加入檸檬汁、橄欖油和鹽拌勻"
+    ],
+    "time_min": 25,
+    "servings_base": 2,
+    "source": "自編",
+    "course": "主食"
+  },
+  {
+    "id": "veg_020",
+    "name": "豆包時蔬炒麵",
+    "emoji": "🍜",
+    "tags": [
+      "素食",
+      "高蛋白",
+      "主食"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "nutrition": {
+      "calories": 620,
+      "protein_g": 36,
+      "carb_g": 85,
+      "fat_g": 16,
+      "gi_index": 50
+    },
+    "required_ingredients": [
+      "豆包 160克",
+      "麵條 200克",
+      "高麗菜 200克",
+      "紅蘿蔔 50克",
+      "香菇 4朵",
+      "醬油 1.5大匙",
+      "白胡椒粉 少許",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "麵條煮熟瀝乾，豆包、高麗菜、紅蘿蔔和香菇切絲",
+      "熱鍋加油，把豆包煎到微黃",
+      "加入香菇、紅蘿蔔和高麗菜炒軟",
+      "放入麵條、醬油和白胡椒粉，快速拌炒均勻"
+    ],
+    "time_min": 25,
+    "servings_base": 2,
+    "source": "自編",
+    "course": "主食"
+  },
+  {
+    "id": "veg_021",
+    "name": "焗烤番茄豆腐",
+    "emoji": "🧀",
+    "tags": [
+      "西式",
+      "素食",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore",
+      "vegetarian",
+      "lacto"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "nutrition": {
+      "calories": 430,
+      "protein_g": 31,
+      "carb_g": 24,
+      "fat_g": 25,
+      "gi_index": 20
+    },
+    "required_ingredients": [
+      "板豆腐 400克",
+      "番茄 2顆",
+      "洋菇 150克",
+      "起司絲 80克",
+      "牛奶 100毫升",
+      "橄欖油 1大匙",
+      "鹽 1/4小匙",
+      "黑胡椒 少許"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "板豆腐切片擦乾鋪在烤皿，番茄和洋菇切片",
+      "用橄欖油炒香洋菇和番茄，加入牛奶、鹽和黑胡椒煮 5 分鐘",
+      "倒在豆腐上，撒上起司絲",
+      "用 200 度烤箱烤 15 分鐘，烤到表面金黃"
+    ],
+    "time_min": 35,
+    "servings_base": 2,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "veg_022",
+    "name": "優格鷹嘴豆咖哩",
+    "emoji": "🍛",
+    "tags": [
+      "素食",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore",
+      "vegetarian",
+      "lacto"
+    ],
+    "allergens": [
+      "dairy"
+    ],
+    "nutrition": {
+      "calories": 510,
+      "protein_g": 26,
+      "carb_g": 66,
+      "fat_g": 17,
+      "gi_index": 40
+    },
+    "required_ingredients": [
+      "鷹嘴豆 300克",
+      "希臘式優格 200克",
+      "番茄 2顆",
+      "馬鈴薯 1顆",
+      "薑 10克",
+      "咖哩粉 1大匙",
+      "鹽 1/2小匙",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "番茄和馬鈴薯切塊，鷹嘴豆瀝乾",
+      "熱鍋加油，小火炒香薑末和咖哩粉",
+      "加入番茄、馬鈴薯和水，煮 15 分鐘到軟",
+      "放入鷹嘴豆再煮 5 分鐘，熄火後拌入優格，加鹽調味"
+    ],
+    "time_min": 35,
+    "servings_base": 2,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "veg_023",
+    "name": "菠菜起司烘蛋",
+    "emoji": "🍳",
+    "tags": [
+      "素食",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore",
+      "vegetarian"
+    ],
+    "allergens": [
+      "egg",
+      "dairy"
+    ],
+    "nutrition": {
+      "calories": 370,
+      "protein_g": 27,
+      "carb_g": 7,
+      "fat_g": 27,
+      "gi_index": 15
+    },
+    "required_ingredients": [
+      "雞蛋 5顆",
+      "菠菜 150克",
+      "洋菇 100克",
+      "起司絲 60克",
+      "牛奶 50毫升",
+      "鹽 1/4小匙",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "菠菜燙過擠乾切段，洋菇切片",
+      "雞蛋加牛奶和鹽打散，拌入菠菜和一半的起司絲",
+      "熱鍋加油炒香洋菇，倒入蛋液，小火烘到邊緣凝固",
+      "撒上剩下的起司絲，加蓋烘 5 分鐘到中間熟透"
+    ],
+    "time_min": 25,
+    "servings_base": 2,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "veg_024",
+    "name": "毛豆滑蛋豆腐",
+    "emoji": "🥚",
+    "tags": [
+      "素食",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore",
+      "vegetarian",
+      "ovo"
+    ],
+    "allergens": [
+      "egg",
+      "gluten"
+    ],
+    "nutrition": {
+      "calories": 380,
+      "protein_g": 29,
+      "carb_g": 16,
+      "fat_g": 22,
+      "gi_index": 35
+    },
+    "required_ingredients": [
+      "嫩豆腐 1盒（約300克）",
+      "雞蛋 4顆",
+      "毛豆 120克",
+      "醬油 1大匙",
+      "太白粉 1大匙",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "嫩豆腐切塊，毛豆煮熟，雞蛋打散",
+      "熱鍋加油，放入豆腐、毛豆、醬油和少許水煮 3 分鐘",
+      "太白粉加水調勻，倒入鍋中勾薄芡",
+      "轉小火淋上蛋液，輕輕推到熟"
+    ],
+    "time_min": 20,
+    "servings_base": 2,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "veg_025",
+    "name": "南瓜紅扁豆咖哩",
+    "emoji": "🎃",
+    "tags": [
+      "素食",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [],
+    "nutrition": {
+      "calories": 580,
+      "protein_g": 23,
+      "carb_g": 77,
+      "fat_g": 23,
+      "gi_index": 40
+    },
+    "required_ingredients": [
+      "紅扁豆 220克",
+      "南瓜 400克",
+      "番茄 1顆",
+      "椰奶 200毫升",
+      "薑 10克",
+      "咖哩粉 1.5大匙",
+      "鹽 1/2小匙",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "紅扁豆洗淨，南瓜和番茄切塊",
+      "熱鍋加油，小火炒香薑末和咖哩粉",
+      "加入南瓜、番茄、紅扁豆和水，煮 20 分鐘到軟爛，途中攪拌避免黏鍋",
+      "倒入椰奶煮滾，加鹽調味"
+    ],
+    "time_min": 35,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "veg_026",
+    "name": "黑胡椒毛豆",
+    "emoji": "🫛",
+    "tags": [
+      "涼拌",
+      "快速",
+      "素食",
+      "低鈉"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 120,
+      "protein_g": 12,
+      "carb_g": 10,
+      "fat_g": 4,
+      "gi_index": 20
+    },
+    "required_ingredients": [
+      "毛豆 250克",
+      "香油 1小匙",
+      "黑胡椒粒 1小匙",
+      "鹽 1/4小匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "毛豆放入滾水煮 5 分鐘，瀝乾",
+      "趁熱拌入香油、黑胡椒粒和鹽",
+      "放涼或冷藏後食用"
+    ],
+    "time_min": 10,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "配菜"
+  },
+  {
+    "id": "veg_027",
+    "name": "番茄蔬菜湯",
+    "emoji": "🍅",
+    "tags": [
+      "暖身",
+      "素食",
+      "低鈉"
+    ],
+    "diet": [
+      "omnivore",
+      "vegan",
+      "vegetarian",
+      "ovo",
+      "lacto"
+    ],
+    "allergens": [],
+    "nutrition": {
+      "calories": 110,
+      "protein_g": 3,
+      "carb_g": 18,
+      "fat_g": 4,
+      "gi_index": 45
+    },
+    "required_ingredients": [
+      "番茄 3顆",
+      "高麗菜 300克",
+      "馬鈴薯 1顆",
+      "紅蘿蔔 1條",
+      "芹菜 1根",
+      "橄欖油 1大匙",
+      "鹽 1/2小匙",
+      "黑胡椒 少許"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "所有蔬菜切塊",
+      "用橄欖油把番茄炒到出汁",
+      "加入其他蔬菜和水，煮滾後轉小火煮 20 分鐘",
+      "用鹽和黑胡椒調味"
+    ],
+    "time_min": 30,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "湯品"
+  },
+  {
+    "id": "home_001",
+    "name": "蒜泥白肉",
+    "emoji": "🥓",
+    "tags": [
+      "家常",
+      "台式",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "gluten",
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 530,
+      "protein_g": 22,
+      "carb_g": 6,
+      "fat_g": 47,
+      "gi_index": 35
+    },
+    "required_ingredients": [
+      "五花肉 400克",
+      "小黃瓜 1條",
+      "蒜頭 5瓣",
+      "薑 10克",
+      "醬油 2大匙",
+      "糖 1小匙",
+      "香油 1小匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "五花肉和薑片放入冷水，煮滾後轉小火煮 25 分鐘",
+      "熄火燜 10 分鐘，確認中心熟透後放涼切薄片",
+      "小黃瓜刨成薄片鋪在盤底，擺上肉片",
+      "蒜末、醬油、糖和香油拌勻，淋在肉片上"
+    ],
+    "time_min": 40,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "home_002",
+    "name": "三杯雞",
+    "emoji": "🍗",
+    "tags": [
+      "家常",
+      "台式",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "gluten",
+      "nuts"
+    ],
+    "nutrition": {
+      "calories": 570,
+      "protein_g": 36,
+      "carb_g": 11,
+      "fat_g": 42,
+      "gi_index": 40
+    },
+    "required_ingredients": [
+      "雞腿肉 600克",
+      "九層塔 1把",
+      "薑 30克",
+      "蒜頭 8瓣",
+      "辣椒 1根",
+      "麻油 2大匙",
+      "醬油 2大匙",
+      "米酒 3大匙",
+      "糖 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "雞腿肉切塊，薑切片",
+      "用麻油小火煸香薑片和蒜頭",
+      "放入雞肉煎到表面金黃，加入辣椒、醬油、米酒和糖",
+      "加蓋小火燜 10 分鐘，再開大火收汁",
+      "放入九層塔拌一下即可起鍋"
+    ],
+    "time_min": 35,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "home_003",
+    "name": "麻婆豆腐",
+    "emoji": "🌶️",
+    "tags": [
+      "家常",
+      "川菜",
+      "下飯"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "nutrition": {
+      "calories": 280,
+      "protein_g": 20,
+      "carb_g": 10,
+      "fat_g": 18,
+      "gi_index": 40
+    },
+    "required_ingredients": [
+      "嫩豆腐 2盒（約600克）",
+      "豬絞肉 150克",
+      "蒜頭 3瓣",
+      "薑 10克",
+      "蔥 2根",
+      "豆瓣醬 1.5大匙",
+      "太白粉 1大匙",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "嫩豆腐切塊，用熱水泡 5 分鐘後瀝乾",
+      "熱鍋加油，把豬絞肉炒到變色出油",
+      "加入蒜末、薑末和豆瓣醬炒香，再加水煮滾",
+      "放入豆腐小火煮 5 分鐘，用太白粉水勾芡",
+      "撒上蔥花"
+    ],
+    "time_min": 25,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "home_004",
+    "name": "青椒炒牛肉絲",
+    "emoji": "🫑",
+    "tags": [
+      "家常",
+      "下飯",
+      "高蛋白",
+      "低鈉"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "gluten"
+    ],
+    "nutrition": {
+      "calories": 250,
+      "protein_g": 22,
+      "carb_g": 7,
+      "fat_g": 14,
+      "gi_index": 25
+    },
+    "required_ingredients": [
+      "牛肉絲 300克",
+      "青椒 2顆",
+      "蒜頭 2瓣",
+      "醬油 1大匙",
+      "米酒 1大匙",
+      "太白粉 1小匙",
+      "油 1.5大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "牛肉絲用醬油、米酒和太白粉醃 10 分鐘，青椒切絲",
+      "熱鍋加油，大火把牛肉絲炒到變色後盛起",
+      "用原鍋炒香蒜末和青椒",
+      "倒回牛肉絲，快速拌炒均勻"
+    ],
+    "time_min": 20,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "home_005",
+    "name": "蛤蜊絲瓜",
+    "emoji": "🐚",
+    "tags": [
+      "家常",
+      "台式"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "seafood"
+    ],
+    "nutrition": {
+      "calories": 90,
+      "protein_g": 3,
+      "carb_g": 8,
+      "fat_g": 5,
+      "gi_index": 25
+    },
+    "required_ingredients": [
+      "蛤蜊 300克",
+      "絲瓜 1條（約500克）",
+      "薑 10克",
+      "蒜頭 2瓣",
+      "米酒 1大匙",
+      "油 1大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "蛤蜊泡鹽水吐沙 1 小時後洗淨，絲瓜去皮切塊",
+      "熱鍋加油，炒香薑絲和蒜片",
+      "放入絲瓜翻炒，加少許水和米酒，加蓋燜 5 分鐘",
+      "放入蛤蜊，煮到全部打開；沒打開的不要吃"
+    ],
+    "time_min": 20,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "配菜"
+  },
+  {
+    "id": "home_006",
+    "name": "鮭魚豆腐味噌湯",
+    "emoji": "🍣",
+    "tags": [
+      "家常",
+      "暖身",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "gluten",
+      "seafood"
+    ],
+    "nutrition": {
+      "calories": 280,
+      "protein_g": 25,
+      "carb_g": 11,
+      "fat_g": 14,
+      "gi_index": 30
+    },
+    "required_ingredients": [
+      "鮭魚 250克",
+      "板豆腐 200克",
+      "海帶 50克",
+      "蔥 2根",
+      "薑 10克",
+      "味噌 3大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "鮭魚切塊汆燙，板豆腐切丁，海帶切段",
+      "水加薑片和海帶煮滾，放入鮭魚和豆腐，小火煮 8 分鐘",
+      "味噌用熱湯調開，熄火前拌入",
+      "撒上蔥花"
+    ],
+    "time_min": 20,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "湯品"
+  },
+  {
+    "id": "home_007",
+    "name": "蝦仁滑蛋",
+    "emoji": "🍤",
+    "tags": [
+      "家常",
+      "快速",
+      "高蛋白"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [
+      "egg",
+      "seafood"
+    ],
+    "nutrition": {
+      "calories": 260,
+      "protein_g": 23,
+      "carb_g": 2,
+      "fat_g": 18,
+      "gi_index": 40
+    },
+    "required_ingredients": [
+      "蝦仁 200克",
+      "雞蛋 5顆",
+      "蔥 1根",
+      "太白粉 1小匙",
+      "米酒 1小匙",
+      "鹽 1/2小匙",
+      "油 2大匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "蝦仁擦乾，用米酒和太白粉抓醃 5 分鐘",
+      "雞蛋加鹽和蔥花打散",
+      "熱鍋加一半的油，把蝦仁煎到變紅熟透後盛起，放進蛋液",
+      "用剩下的油，小火把蛋液推炒到熟"
+    ],
+    "time_min": 15,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "主菜"
+  },
+  {
+    "id": "home_008",
+    "name": "冬瓜排骨湯",
+    "emoji": "🍲",
+    "tags": [
+      "家常",
+      "台式"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [],
+    "nutrition": {
+      "calories": 200,
+      "protein_g": 12,
+      "carb_g": 5,
+      "fat_g": 15,
+      "gi_index": 15
+    },
+    "required_ingredients": [
+      "冬瓜 600克",
+      "排骨 400克",
+      "薑 20克",
+      "鹽 1小匙"
+    ],
+    "optional_ingredients": [
+      "香菜 少許"
+    ],
+    "steps": [
+      "排骨汆燙後洗淨",
+      "排骨和薑片加水煮滾，轉小火燉 35 分鐘",
+      "加入去皮切塊的冬瓜，再煮 15 分鐘到軟",
+      "加鹽調味"
+    ],
+    "time_min": 60,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "湯品"
+  },
+  {
+    "id": "home_009",
+    "name": "玉米蘿蔔排骨湯",
+    "emoji": "🌽",
+    "tags": [
+      "家常",
+      "台式"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [],
+    "nutrition": {
+      "calories": 280,
+      "protein_g": 14,
+      "carb_g": 21,
+      "fat_g": 16,
+      "gi_index": 50
+    },
+    "required_ingredients": [
+      "玉米 2根",
+      "白蘿蔔 1條（約500克）",
+      "排骨 400克",
+      "薑 10克",
+      "鹽 1小匙"
+    ],
+    "optional_ingredients": [
+      "香菜 少許"
+    ],
+    "steps": [
+      "排骨汆燙後洗淨，玉米切段，白蘿蔔切塊",
+      "排骨和薑片加水煮滾，轉小火燉 20 分鐘",
+      "加入玉米和白蘿蔔，再煮 25 分鐘到軟",
+      "加鹽調味"
+    ],
+    "time_min": 60,
+    "servings_base": 4,
+    "source": "自編",
+    "course": "湯品"
+  },
+  {
+    "id": "home_010",
+    "name": "蒜炒高麗菜",
+    "emoji": "🥬",
+    "tags": [
+      "家常",
+      "快速",
+      "低鈉"
+    ],
+    "diet": [
+      "omnivore"
+    ],
+    "allergens": [],
+    "nutrition": {
+      "calories": 80,
+      "protein_g": 2,
+      "carb_g": 8,
+      "fat_g": 5,
+      "gi_index": 20
+    },
+    "required_ingredients": [
+      "高麗菜 400克",
+      "蒜頭 3瓣",
+      "油 1大匙",
+      "鹽 1/2小匙"
+    ],
+    "optional_ingredients": [],
+    "steps": [
+      "高麗菜剝成片洗淨，蒜頭切片",
+      "熱鍋加油，炒香蒜片",
+      "放入高麗菜和少許水，大火炒到變軟，加鹽調味"
+    ],
+    "time_min": 10,
+    "servings_base": 3,
+    "source": "自編",
+    "course": "配菜"
   }
 ]

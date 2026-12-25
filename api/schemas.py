@@ -1,7 +1,7 @@
 from datetime import date
 from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class IngredientItem(BaseModel):
@@ -44,15 +44,52 @@ class RecipeResult(BaseModel):
     optional_ingredients: list[str]
     steps: list[str]
     servings_base: int = 1
+    course: str = ""
     match_ratio: float
     missing_ingredients: list[ShoppingItem] = []
     seasonings: list[str] = []
     uses_expiring: list[str] = []
+    note: str = ""
 
 
 class RecommendResponse(BaseModel):
     recipes: list[RecipeResult]
     profile_used: dict
+    message: str = ""
+
+
+class WeekRequest(BaseModel):
+    user_id: int
+    ingredients: list[str] = []
+    dishes_per_day: int = Field(2, ge=1, le=2)
+    avoid: list[str] = []
+
+
+class WeekDish(BaseModel):
+    recipe: RecipeResult
+    uses: list[str] = []
+
+
+class WeekDay(BaseModel):
+    date: str
+    festival: Optional[str] = None
+    dishes: list[WeekDish]
+
+
+class WeekResponse(BaseModel):
+    days: list[WeekDay]
+    profile_used: dict
+    message: str = ""
+
+
+class Festival(BaseModel):
+    name: str
+    date: str
+    days_left: int
+
+
+class FestivalMenuResponse(BaseModel):
+    recipes: list[RecipeResult]
     message: str = ""
 
 
@@ -87,6 +124,7 @@ class FridgeItem(BaseModel):
 
 class FridgeResponse(BaseModel):
     items: list[FridgeItem]
+    message: str = ""
 
 
 class SaveHistoryRequest(BaseModel):

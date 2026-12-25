@@ -1,7 +1,10 @@
 # data/repository.py
 import sqlite3, json
+from collections import Counter
 from datetime import date
 from pathlib import Path
+
+from models.recommender.ingredients import PARENTS, main_ingredients
 
 DB_PATH = "data/users.db"
 RECIPE_PATH = "data/recipes.json"
@@ -102,6 +105,17 @@ class RecipeRepo:
 
     def get_all(self) -> list[dict]:
         return list(self._recipes.values())
+
+    def ingredient_usage(self) -> Counter:
+        """每種食材被幾道食譜用到，錯字建議時優先提示常用的。"""
+        usage = Counter(
+            name for recipe in self._recipes.values()
+            for name in main_ingredients(recipe["required_ingredients"])
+        )
+        for name, count in list(usage.items()):        # 「板豆腐」也算進統稱「豆腐」
+            if name in PARENTS:
+                usage[PARENTS[name]] += count
+        return usage
 
     def get_by_id(self, recipe_id: str) -> dict:
         return self._recipes.get(recipe_id)

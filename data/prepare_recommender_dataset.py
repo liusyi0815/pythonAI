@@ -21,7 +21,7 @@ GOAL_OPTIONS = ["none", "lose_fat", "gain_muscle", "blood_sugar", "low_sodium"]
 ALLERGY_OPTIONS = ["", "peanut", "seafood", "gluten", "dairy", "nuts", "egg"]
 
 
-def generate_samples(n_samples: int = 50000) -> list[dict]:
+def generate_samples(n_samples: int = 75000) -> list[dict]:
     with open(RECIPE_PATH, encoding="utf-8-sig") as f:
         recipes = json.load(f)
 
@@ -73,7 +73,7 @@ def generate_samples(n_samples: int = 50000) -> list[dict]:
 
 if __name__ == "__main__":
     print("Generating recommender training data...")
-    samples = generate_samples(50000)
+    samples = generate_samples(75000)
     OUTPUT_PATH.write_text(
         json.dumps(samples, ensure_ascii=False),
         encoding="utf-8",

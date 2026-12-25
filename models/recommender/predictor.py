@@ -19,7 +19,7 @@ SAVE_PATH = Path("models/recommender.pt")
 # 飲食類型禁止的食材
 # ============================================================
 MEAT_KEYWORDS = {
-    "豬肉", "豬肉片", "豬絞肉", "梅花肉", "豬肋排", "排骨", "豬油",
+    "豬肉", "豬肉片", "豬絞肉", "梅花肉", "五花肉", "豬肋排", "排骨", "豬油",
     "牛肉", "牛肉片", "牛絞肉", "牛排",
     "雞肉", "雞胸肉", "雞腿肉", "雞翅", "雞絞肉", "烏骨雞", "去骨雞腿排",
     "火雞絞肉", "鴨肉", "羊肉", "蒜頭","韭菜", "蔥", "洋蔥","蒜苗",
@@ -29,7 +29,7 @@ MEAT_KEYWORDS = {
 SEAFOOD_KEYWORDS = {
     "魚", "魚肉", "鮪魚", "鮪魚罐頭", "鯖魚", "鯖魚罐頭", "鮭魚", "鯛魚",
     "蝦", "蝦子", "蝦米", "章魚", "章魚乾", "花枝", "透抽", "干貝",
-    "魚豆腐", "蟳味棒",
+    "魚豆腐", "蟳味棒", "蛤蜊",
 }
 
 EGG_KEYWORDS = {
@@ -58,6 +58,35 @@ GOAL_FILTERS = {
 }
 
 
+def parse_allergies(raw) -> set[str]:
+    """過敏設定可能是清單，也可能是「egg,nuts」這樣的文字。"""
+    items = raw if isinstance(raw, list) else str(raw or "").replace("、", ",").split(",")
+    return {item.strip() for item in items if item.strip()}
+
+
+def violates_diet(recipe: dict, forbidden: set[str]) -> bool:
+    """檢查食譜的食材是否包含飲食禁止的食材"""
+    for text in recipe.get("required_ingredients", []) + recipe.get("optional_ingredients", []):
+        cleaned = re.sub(r"\[.*?\]", "", text).strip()
+        cleaned = re.sub(r"\s*\d+.*$", "", cleaned).strip()
+        if cleaned.startswith("素"):          # 素絞肉、素小蝦是素料，不是葷食
+            continue
+        if any(keyword in cleaned for keyword in forbidden):
+            return True
+    return False
+
+
+def recipe_allowed(recipe: dict, user_profile: dict, check_goal: bool = True) -> bool:
+    """符合飲食類型、過敏原與健康目標的食譜才能推薦。"""
+    diet = user_profile.get("diet", "omnivore")
+    if diet not in recipe["diet"] or violates_diet(recipe, DIET_FORBIDDEN.get(diet, set())):
+        return False
+    if parse_allergies(user_profile.get("allergies")) & set(recipe.get("allergens", [])):
+        return False
+    goal_filter = GOAL_FILTERS.get(user_profile.get("goal", "none"))
+    return not (check_goal and goal_filter) or goal_filter(recipe)
+
+
 class MenuPredictor:
     def __init__(self):
         device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -79,9 +108,6 @@ class MenuPredictor:
         self.vocab_size = vocab_size
 
     def predict(self, owned_ingredients, user_profile, top_k=3):
-        user_diet = user_profile.get("diet", "omnivore")
-        forbidden = DIET_FORBIDDEN.get(user_diet, set())
-
         # 不過濾使用者輸入的食材，直接送進模型
         ids = tokenize_ingredients(
             owned_ingredients,
@@ -103,50 +129,10 @@ class MenuPredictor:
 
         all_recipes = self.recipe_repo.get_all()
 
-        # 處理過敏原
-        raw = user_profile.get("allergies", "")
-        if isinstance(raw, list):
-            user_allergies = {a.strip() for a in raw if a.strip()}
-        else:
-            user_allergies = {
-                a.strip()
-                for a in str(raw).replace("、", ",").split(",")
-                if a.strip()
-            }
-
-        # 健康目標過濾
-        user_goal = user_profile.get("goal", "none")
-        goal_filter = GOAL_FILTERS.get(user_goal)
-
-        # 檢查食譜的食材是否包含飲食禁止的食材
-        def recipe_violates_diet(recipe):
-            if not forbidden:
-                return False
-            recipe_ingredients = (
-                recipe.get("required_ingredients", [])
-                + recipe.get("optional_ingredients", [])
-            )
-            for ing_str in recipe_ingredients:
-                cleaned = re.sub(r"\[.*?\]", "", ing_str).strip()
-                cleaned = re.sub(r"\s*\d+.*$", "", cleaned).strip()
-                for forbidden_ing in forbidden:
-                    if forbidden_ing in cleaned:
-                        return True
-            return False
-
-        candidates = []
-        for i, recipe in enumerate(all_recipes):
-            if i >= len(scores):
-                break
-            if user_diet not in recipe["diet"]:
-                continue
-            if recipe_violates_diet(recipe):
-                continue
-            if user_allergies & set(recipe.get("allergens", [])):
-                continue
-            if goal_filter and not goal_filter(recipe):
-                continue
-            candidates.append((scores[i].item(), recipe))
-
+        candidates = [
+            (scores[i].item(), recipe)
+            for i, recipe in enumerate(all_recipes[:len(scores)])
+            if recipe_allowed(recipe, user_profile)
+        ]
         candidates.sort(reverse=True, key=lambda x: x[0])
         return [recipe for _, recipe in candidates[:top_k]]

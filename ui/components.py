@@ -1,7 +1,14 @@
 import re
+from datetime import date
 from fractions import Fraction
 
-from models.recommender.ingredients import has_scalable_amount, scale_amount, scale_ingredient
+from models.recommender.ingredients import (
+    has_scalable_amount,
+    parse_ingredients,
+    scale_amount,
+    scale_ingredient,
+    total_amount,
+)
 
 # 做法裡提到用量的寫法，例如「加入 2大匙醬油」
 STEP_AMOUNT = re.compile(r"[\d½¼¾一二兩三四五半]\s*(?:克|g\b|毫升|cc|大匙|小匙|茶匙|湯匙|匙|顆|杯|碗)", re.I)
@@ -46,15 +53,19 @@ def servings_text(recipe: dict, servings: int, shopping_only: bool) -> str:
 
 
 def recipe_to_markdown(
-    recipe: dict, idx: int, servings: int = 0, shopping_only: bool = False
+    recipe: dict, idx: int, servings: int = 0, shopping_only: bool = False,
+    show_match: bool = True,
 ) -> str:
     """
     Format one recommended recipe for Gradio Markdown.
     servings 為用餐人數，0 表示照食譜原量；shopping_only 只換算買菜清單。
+    show_match 為 False 時不顯示符合度（使用者沒有提供現有食材）。
     """
     factor = Fraction(servings, recipe.get("servings_base") or 1) if servings else None
     recipe_factor = Fraction(1) if factor is None or shopping_only else factor
-    stars = "⭐" * round(recipe.get("match_ratio", 0) * 5)
+    ratio = recipe.get("match_ratio", 0)
+    match_line = f"\n{'⭐' * round(ratio * 5)} 食材符合度：{ratio * 100:.0f}%" if show_match else ""
+    note_line = f"\n\n⚠️ {recipe['note']}" if recipe.get("note") else ""
     n = recipe["nutrition"]
 
     required_lines = "\n".join(
@@ -76,8 +87,7 @@ def recipe_to_markdown(
     expiring_line = f"\n\n⏰ 會用掉快過期的：{'、'.join(expiring)}" if expiring else ""
 
     return f"""
-## {recipe.get('emoji', '')} {recipe['name']}
-{stars} 食材符合度：{recipe.get('match_ratio', 0) * 100:.0f}%{expiring_line}
+## {recipe.get('emoji', '')} {recipe['name']}{match_line}{expiring_line}{note_line}
 
 | 項目 | 數值 |
 |------|------|
@@ -101,6 +111,92 @@ def recipe_to_markdown(
 ### 做法
 {steps_note}{step_lines}
 """
+
+
+# ── 週菜單、節慶菜單 ──
+def short_date(iso: str) -> str:
+    day = date.fromisoformat(iso)
+    return f"{day.month}/{day.day}（{'一二三四五六日'[day.weekday()]}）"
+
+
+def dish_title(recipe: dict) -> str:
+    return f"{recipe.get('emoji', '')} {recipe['name'].strip()}".strip()
+
+
+def table_cell(text: str) -> str:
+    """菜名裡的「|」會被當成表格分隔線，換成全形。"""
+    return text.replace("|", "｜")
+
+
+def calories_text(recipes: list[dict]) -> str:
+    values = [recipe["nutrition"].get("calories") for recipe in recipes]
+    return f"{sum(values):.0f} kcal" if values and all(values) else "資料不足"
+
+
+def week_to_markdown(result: dict) -> str:
+    """一週菜單總表。"""
+    lines = [f"> ⚠️ {result['message']}", ""] if result.get("message") else []
+    lines += ["| 日期 | 菜色 | 熱量 | 會用掉的現有食材 |", "|------|------|------|------|"]
+    for day in result["days"]:
+        recipes = [dish["recipe"] for dish in day["dishes"]]
+        uses = list(dict.fromkeys(name for dish in day["dishes"] for name in dish["uses"]))
+        festival = f"<br>🏮 {day['festival']}" if day.get("festival") else ""
+        lines.append(
+            f"| {short_date(day['date'])}{festival} "
+            f"| {'<br>'.join(table_cell(dish_title(r)) for r in recipes)} "
+            f"| {calories_text(recipes)} | {'、'.join(uses) or '—'} |"
+        )
+    return "\n".join(lines) + "\n\n熱量是每人份的估算，包含當天列出的菜。"
+
+
+def week_shopping_markdown(result: dict, servings: int) -> str:
+    """整週的買菜清單：相同食材加總，並標出哪幾天要用。"""
+    items: dict[str, dict] = {}
+    seasonings: list[str] = []
+    for day in result["days"]:
+        for dish in day["dishes"]:
+            recipe = dish["recipe"]
+            factor = Fraction(servings, recipe.get("servings_base") or 1) if servings else Fraction(1)
+            for missing in recipe["missing_ingredients"]:
+                name = "、".join(parse_ingredients(missing["name"])) or missing["name"]
+                item = items.setdefault(name, {"parts": [], "days": [], "unknown": False})
+                item["parts"].append((missing["amount"], factor))
+                item["unknown"] |= not missing["amount"]
+                label = short_date(day["date"]).split("（")[0]
+                if label not in item["days"]:
+                    item["days"].append(label)
+            seasonings += [s for s in recipe["seasonings"] if s not in seasonings]
+    lines = ["### 🛒 本週買菜清單"]
+    for name, item in items.items():
+        amount = total_amount(item["parts"])
+        if item["unknown"]:
+            amount = f"{amount}，另有食譜未標示份量" if amount else "（食譜未標示份量）"
+        lines.append(f"- **{name}**　{amount}　`{'、'.join(item['days'])}`")
+    if not items:
+        lines.append("主要食材都有了，不用另外買！")
+    if seasonings:
+        lines += ["", f"調味料請確認家裡有：{'、'.join(seasonings)}"]
+    return "\n".join(lines + ["", "已經有的食材沒有列入，請確認份量夠不夠用一週。"])
+
+
+def festival_label(festival: dict) -> str:
+    if festival["days_left"] == 0:
+        return f"{festival['name']}（就是現在）"
+    return f"{festival['name']}（{short_date(festival['date']).split('（')[0]}，還有 {festival['days_left']} 天）"
+
+
+def festival_to_markdown(result: dict) -> str:
+    """節慶料理總表。"""
+    lines = [f"> ⚠️ {result['message']}", ""] if result.get("message") else []
+    if not result["recipes"]:
+        return "\n".join(lines + ["目前沒有符合您飲食設定的料理。"])
+    lines += ["| 料理 | 類別 | 時間 | 熱量 | 冰箱已有的食材 |", "|------|------|------|------|------|"]
+    lines += [
+        f"| {table_cell(dish_title(r))} | {r['course']} | {r['time_min']} 分鐘 "
+        f"| {calories_text([r])} | {r['match_ratio'] * 100:.0f}% |"
+        for r in result["recipes"]
+    ]
+    return "\n".join(lines)
 
 
 def fridge_status(days_left: int | None) -> str:

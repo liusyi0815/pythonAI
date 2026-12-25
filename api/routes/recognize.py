@@ -5,7 +5,7 @@ from fastapi import APIRouter, UploadFile, File, Depends, HTTPException
 from api.schemas import RecognizeResponse, IngredientItem
 from api.dependencies import get_recognizer
 from models.vision.recognizer import FoodRecognizer
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 
 router = APIRouter(prefix="/recognize", tags=["vision"])
 
@@ -28,9 +28,14 @@ async def recognize_image(
         shutil.copyfileobj(file.file, f)
 
     try:
-        # 取得原始圖片尺寸
-        with Image.open(tmp_path) as img:
-            w, h = img.size
+        # 取得原始圖片尺寸，順便確認檔案沒有損壞
+        try:
+            with Image.open(tmp_path) as img:
+                img.load()
+                w, h = img.size
+        except (UnidentifiedImageError, OSError):
+            raise HTTPException(status_code=400,
+                                detail="這個檔案不是正常的圖片，請換一張 JPG 或 PNG 照片")
 
         # 呼叫辨識模型
         detections = recognizer.recognize(str(tmp_path))

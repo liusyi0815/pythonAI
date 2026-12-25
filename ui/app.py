@@ -7,10 +7,22 @@ import re
 import os         
 import base64 
 import gradio as gr
-from ui.api_client import client
-from ui.components import fridge_to_dataframe, history_to_dataframe, recipe_to_markdown
+from models.recommender.ingredients import split_ingredients
+from ui.api_client import client, error_text
+from ui.components import (
+    dish_title,
+    festival_label,
+    festival_to_markdown,
+    fridge_to_dataframe,
+    history_to_dataframe,
+    recipe_to_markdown,
+    short_date,
+    week_shopping_markdown,
+    week_to_markdown,
+)
 
 USER_ID = 1
+SERVING_CHOICES = [("依食譜原量", 0)] + [(f"{n} 人", n) for n in range(1, 11)]
 
 # ============================================================
 # Logo 設定
@@ -461,23 +473,15 @@ input[type="checkbox"]:checked:hover {
 # ============================================================
 # 輔助函式
 # ============================================================
-def split_ingredients(ingredient_str: str) -> list[str]:
-
-    return [
-        item.strip()
-        for item in re.split(r"[,，、\n]+", ingredient_str)
-        if item.strip()
-    ]
-
 def run_image_recognition(image):
     if image is None:
-        return "", "請先上傳圖片"
+        return gr.skip(), "請先上傳圖片"        # 保留已經輸入的食材
     try:
         names = client.recognize_image(image)
         ingredient_str = "、".join(names)
         return ingredient_str, f"辨識到 {len(names)} 種食材：{ingredient_str}"
     except Exception as e:
-        return "", f"辨識失敗：{e}"
+        return gr.skip(), f"辨識失敗：{error_text(e)}"
 
 def render_menu(result: dict, servings: int, shopping_only: bool) -> list[str]:
     """把推薦結果轉成三個分頁的內容，份量依用餐人數換算。"""
@@ -499,7 +503,7 @@ def render_menu(result: dict, servings: int, shopping_only: bool) -> list[str]:
 def generate_menu(ingredient_str: str, servings: int, shopping_only: bool):
     """回傳三個分頁的內容，以及推薦結果（換人數時直接重算，不用重新推薦）"""
     if not ingredient_str.strip():
-        return "請先輸入食材", "", "", None
+        return "請先輸入食材，用頓號分開，例如：番茄、雞蛋", "", "", None
     try:
         result = client.recommend_menu(USER_ID, split_ingredients(ingredient_str))
         if not result["recipes"]:
@@ -507,7 +511,7 @@ def generate_menu(ingredient_str: str, servings: int, shopping_only: bool):
             return message, "", "", None
         return *render_menu(result, servings, shopping_only), result
     except Exception as e:
-        return f"推薦失敗：{e}", "", "", None
+        return f"推薦失敗：{error_text(e)}", "", "", None
 
 def change_servings(result: dict | None, servings: int, shopping_only: bool):
     if not result:
@@ -533,7 +537,7 @@ def save_recipe(recipe_md: str, recipe_idx: int, ingredient_str: str):
         client.save_history(USER_ID, recipe_id, display_name)
         return f"✅ 已收錄：{display_name}"
     except Exception as e:
-        return f"儲存失敗：{e}"
+        return f"儲存失敗：{error_text(e)}"
 
 def load_profile():
     try:
@@ -553,7 +557,7 @@ def load_profile():
             "個人化設定已載入",
         )
     except Exception as e:
-        return "omnivore", "none", [], f"載入失敗：{e}"
+        return "omnivore", "none", [], f"載入失敗：{error_text(e)}"
 
 def save_profile(diet, goal, allergies):
     clean_allergies = allergies if isinstance(allergies, list) else []  # 飲食習慣的
@@ -565,7 +569,7 @@ def save_profile(diet, goal, allergies):
         client.update_profile(USER_ID, diet, goal, clean_allergies)
         return "個人化設定已儲存"
     except Exception as e:
-        return f"儲存失敗：{e}"
+        return f"儲存失敗：{error_text(e)}"
 
 def load_history():
     try:
@@ -574,7 +578,7 @@ def load_history():
             return [], "目前沒有歷史菜單", []
         return history_to_dataframe(items), f"共 {len(items)} 筆紀錄", items
     except Exception as e:
-        return [], f"載入失敗：{e}", []
+        return [], f"載入失敗：{error_text(e)}", []
 
 
 def reload_history():
@@ -700,7 +704,7 @@ def show_history_detail(history_items, evt: gr.SelectData):
 """
         return detail_html, selected_id
     except Exception as e:
-        return f"<p style='color:#FFCE39;'>載入詳細內容失敗：{html.escape(str(e))}</p>", None
+        return f"<p style='color:#FFCE39;'>載入詳細內容失敗：{html.escape(error_text(e))}</p>", None
 
 
 def delete_selected_history(selected_history_id):
@@ -727,7 +731,7 @@ def delete_selected_history(selected_history_id):
         rows, status, items = load_history()
         return (
             rows,
-            f"刪除失敗：{e}",
+            f"刪除失敗：{error_text(e)}",
             "<p style='color:#FFCE39;'>刪除失敗，請重新選取後再試一次。</p>",
             None,
             items,
@@ -740,7 +744,7 @@ def load_fridge(note: str = ""):
     try:
         items = client.get_fridge(USER_ID)
     except Exception as e:
-        return [], f"載入失敗：{e}", [], None
+        return [], f"載入失敗：{error_text(e)}", [], None
     summary = f"冰箱裡有 {len(items)} 樣食材" if items else "冰箱目前是空的"
     expired = [i["name"] for i in items if i["days_left"] is not None and i["days_left"] < 0]
     if expired:
@@ -752,11 +756,11 @@ def add_to_fridge(names: str, expires_on):
     if not items:
         return (*load_fridge("請先輸入食材名稱。"), names, expires_on)
     try:
-        client.add_fridge_items(USER_ID, items, str(expires_on)[:10] if expires_on else None)
+        warning = client.add_fridge_items(USER_ID, items, str(expires_on)[:10] if expires_on else None)
     except Exception as e:
-        return (*load_fridge(f"加入失敗：{e}　"), names, expires_on)
+        return (*load_fridge(f"加入失敗：{error_text(e)}　"), names, expires_on)
     # 清空名稱與日期，避免下一樣食材誤用同一個到期日
-    return (*load_fridge(f"✅ 已加入 {len(items)} 樣。"), "", None)
+    return (*load_fridge(f"✅ 已加入 {len(items)} 樣。" + (f"⚠️ {warning}　" if warning else "")), "", None)
 
 def select_fridge_item(fridge_items, evt: gr.SelectData):
     # 用該列的內容比對，不用列號：表格被點標題排序後，列號會對不上
@@ -773,14 +777,14 @@ def remove_fridge_item(selected_id):
         client.delete_fridge_item(USER_ID, int(selected_id))
         return load_fridge("✅ 已移除。")
     except Exception as e:
-        return load_fridge(f"移除失敗：{e}　")
+        return load_fridge(f"移除失敗：{error_text(e)}　")
 
 def fill_from_fridge(ingredient_str: str):
     """把冰箱食材併入清單，快過期的在前；已過期的不帶入。"""
     try:
         items = client.get_fridge(USER_ID)
     except Exception as e:
-        return ingredient_str, f"載入失敗：{e}"
+        return ingredient_str, f"載入失敗：{error_text(e)}"
     names = split_ingredients(ingredient_str or "")
     usable = [i for i in items if i["days_left"] is None or i["days_left"] >= 0]
     expired = [i["name"] for i in items if i not in usable]
@@ -789,6 +793,98 @@ def fill_from_fridge(ingredient_str: str):
     if expired:
         status += f"（已過期未帶入：{'、'.join(expired)}）"
     return "、".join(names + added), status
+
+
+# ── 週菜單 ──
+def pick_dish(result: dict | None, key: str | None) -> dict | None:
+    """選單的值是「第幾天-第幾道」。"""
+    if not result or not key:
+        return None
+    day, dish = (int(part) for part in key.split("-"))
+    return result["days"][day]["dishes"][dish]["recipe"]
+
+def show_week_dish(result: dict | None, key: str | None, servings: int) -> str:
+    recipe = pick_dish(result, key)
+    if not recipe:
+        return ""
+    return recipe_to_markdown(recipe, 0, servings, show_match=result["has_owned"])
+
+def make_week(ingredient_str: str, dishes_per_day: int, servings: int, avoid: list[str] = ()):
+    """回傳 (總表, 買菜清單, 菜色選單, 做法, 菜單資料)"""
+    empty = gr.Dropdown(choices=[], value=None)
+    items = split_ingredients(ingredient_str)
+    try:
+        result = client.recommend_week(USER_ID, items, dishes_per_day, list(avoid))
+    except Exception as e:
+        return f"產生失敗：{error_text(e)}", "", empty, "", None
+    if not result["days"]:
+        return result["message"], "", empty, "", None
+    result["has_owned"] = bool(items)
+    result["shown"] = list(avoid) + [d["recipe"]["id"] for day in result["days"] for d in day["dishes"]]
+    choices = [
+        (f"{short_date(day['date'])} {dish_title(dish['recipe'])}", f"{i}-{j}")
+        for i, day in enumerate(result["days"]) for j, dish in enumerate(day["dishes"])
+    ]
+    first = choices[0][1]
+    return (
+        week_to_markdown(result), week_shopping_markdown(result, servings),
+        gr.Dropdown(choices=choices, value=first), show_week_dish(result, first, servings), result,
+    )
+
+def reroll_week(result: dict | None, ingredient_str: str, dishes_per_day: int, servings: int):
+    """換一批：盡量避開已經出現過的菜。"""
+    return make_week(ingredient_str, dishes_per_day, servings, result["shown"] if result else [])
+
+def change_week_servings(result: dict | None, key: str | None, servings: int):
+    if not result:
+        return gr.skip(), gr.skip()
+    return week_shopping_markdown(result, servings), show_week_dish(result, key, servings)
+
+
+# ── 節慶菜單 ──
+def festival_hint() -> str:
+    """七天內有節日時，在首頁提醒。"""
+    try:
+        nearest = client.get_festivals()[0]
+    except Exception:
+        return ""                     # 只是提示，後端沒開時不必在這裡報錯
+    if nearest["days_left"] > 7:
+        return ""
+    when = f"{nearest['name']}到了" if nearest["days_left"] == 0 else f"再 {nearest['days_left']} 天就是{nearest['name']}"
+    return f"🏮 {when}！到「節慶菜單」看看應景料理。"
+
+def show_festival_dish(result: dict | None, index: int | None, servings: int) -> str:
+    if not result or index is None:
+        return ""
+    return recipe_to_markdown(result["recipes"][index], 0, servings)
+
+def show_festival(name: str | None, servings: int):
+    """回傳 (總表, 菜色選單, 做法, 菜單資料)"""
+    empty = gr.Dropdown(choices=[], value=None)
+    if not name:
+        return "", empty, "", None
+    try:
+        result = client.get_festival_menu(USER_ID, name)
+    except Exception as e:
+        return f"載入失敗：{error_text(e)}", empty, "", None
+    if not result["recipes"]:
+        return festival_to_markdown(result), empty, "", None
+    choices = [(dish_title(recipe), i) for i, recipe in enumerate(result["recipes"])]
+    return (
+        festival_to_markdown(result), gr.Dropdown(choices=choices, value=0),
+        show_festival_dish(result, 0, servings), result,
+    )
+
+def open_festival_tab(name: str | None, servings: int):
+    """節日依日期由近到遠排列；第一次打開時選最近的節日。"""
+    try:
+        festivals = client.get_festivals()
+    except Exception as e:
+        empty = gr.Dropdown(choices=[], value=None)
+        return empty, f"載入失敗：{error_text(e)}", empty, "", None
+    choices = [(festival_label(f), f["name"]) for f in festivals]
+    name = name or festivals[0]["name"]
+    return gr.Dropdown(choices=choices, value=name), *show_festival(name, servings)
 
 
 # ============================================================
@@ -802,6 +898,7 @@ with gr.Blocks(
 ) as demo:
     
     gr.HTML(make_banner())
+    festival_hint_md = gr.Markdown("")
 
     # ── Tab 1：生成今日菜單 ──
     with gr.Tab("生成今日菜單"):
@@ -830,7 +927,7 @@ with gr.Blocks(
                 fridge_fill_btn = gr.Button("🧊 帶入冰箱食材", variant="secondary")
                 fridge_fill_status = gr.Markdown("")
                 servings_input = gr.Dropdown(
-                    choices=[("依食譜原量", 0)] + [(f"{n} 人", n) for n in range(1, 11)],
+                    choices=SERVING_CHOICES,
                     value=0,
                     label="用餐人數",
                 )
@@ -868,7 +965,74 @@ with gr.Blocks(
         save_btn_2.click(fn=lambda md, ing: save_recipe(md, 1, ing), inputs=[recipe_out_2, ingredient_input], outputs=[save_status])
         save_btn_3.click(fn=lambda md, ing: save_recipe(md, 2, ing), inputs=[recipe_out_3, ingredient_input], outputs=[save_status])
 
-    # ── Tab 2：我的冰箱 ──
+    # ── Tab 2：週菜單 ──
+    with gr.Tab("📅 週菜單"):
+        gr.HTML("""
+        <div style="text-align:center; padding:10px 0;">
+            <h2 style="font-size:1.8em;">📅 週菜單</h2>
+        </div>""")
+        gr.Markdown("從今天起安排七天，先用掉快過期和現有的食材，並避免連兩天吃一樣的")
+        week_state = gr.State(None)
+        with gr.Row():
+            with gr.Column(scale=1):
+                week_ingredients = gr.Textbox(
+                    label="現有食材（可不填）",
+                    placeholder="例如：雞胸肉、番茄、雞蛋",
+                    lines=3,
+                )
+                week_fridge_btn = gr.Button("🧊 帶入冰箱食材", variant="secondary")
+                week_fridge_status = gr.Markdown("")
+                week_dishes = gr.Radio(
+                    choices=[("一道主菜或主食", 1), ("再加一道配菜或湯", 2)],
+                    value=2,
+                    label="每天幾道菜",
+                )
+                week_servings = gr.Dropdown(choices=SERVING_CHOICES, value=0, label="用餐人數")
+                week_btn = gr.Button("📅 產生週菜單", variant="primary")
+                reroll_btn = gr.Button("🔄 換一批菜色", variant="secondary")
+            with gr.Column(scale=2):
+                week_table = gr.Markdown("")
+                week_shopping = gr.Markdown("")
+                week_pick = gr.Dropdown(choices=[], label="查看做法")
+                week_recipe = gr.Markdown("")
+                week_save_btn = gr.Button("💾 收錄此料理", size="sm")
+                week_save_status = gr.Markdown("")
+
+        week_outputs = [week_table, week_shopping, week_pick, week_recipe, week_state]
+        week_fridge_btn.click(fn=fill_from_fridge, inputs=[week_ingredients], outputs=[week_ingredients, week_fridge_status])
+        week_btn.click(fn=make_week, inputs=[week_ingredients, week_dishes, week_servings], outputs=week_outputs)
+        reroll_btn.click(fn=reroll_week, inputs=[week_state, week_ingredients, week_dishes, week_servings], outputs=week_outputs)
+        week_servings.input(fn=change_week_servings, inputs=[week_state, week_pick, week_servings], outputs=[week_shopping, week_recipe])
+        week_pick.input(fn=show_week_dish, inputs=[week_state, week_pick, week_servings], outputs=[week_recipe])
+        week_save_btn.click(fn=lambda md: save_recipe(md, 0, ""), inputs=[week_recipe], outputs=[week_save_status])
+
+    # ── Tab 3：節慶菜單 ──
+    with gr.Tab("🏮 節慶菜單") as festival_tab:
+        gr.HTML("""
+        <div style="text-align:center; padding:10px 0;">
+            <h2 style="font-size:1.8em;">🏮 節慶菜單</h2>
+        </div>""")
+        gr.Markdown("依您的飲食類型和過敏原列出應景料理，符合度以冰箱裡的食材計算")
+        festival_state = gr.State(None)
+        with gr.Row():
+            with gr.Column(scale=1):
+                festival_pick = gr.Dropdown(choices=[], label="節日")
+                festival_servings = gr.Dropdown(choices=SERVING_CHOICES, value=0, label="用餐人數")
+            with gr.Column(scale=2):
+                festival_table = gr.Markdown("")
+                festival_dish = gr.Dropdown(choices=[], label="查看做法")
+                festival_recipe = gr.Markdown("")
+                festival_save_btn = gr.Button("💾 收錄此料理", size="sm")
+                festival_save_status = gr.Markdown("")
+
+        festival_outputs = [festival_table, festival_dish, festival_recipe, festival_state]
+        festival_tab.select(fn=open_festival_tab, inputs=[festival_pick, festival_servings], outputs=[festival_pick, *festival_outputs])
+        festival_pick.input(fn=show_festival, inputs=[festival_pick, festival_servings], outputs=festival_outputs)
+        for festival_control in (festival_dish, festival_servings):
+            festival_control.input(fn=show_festival_dish, inputs=[festival_state, festival_dish, festival_servings], outputs=[festival_recipe])
+        festival_save_btn.click(fn=lambda md: save_recipe(md, 0, ""), inputs=[festival_recipe], outputs=[festival_save_status])
+
+    # ── Tab 4：我的冰箱 ──
     with gr.Tab("🧊 我的冰箱") as fridge_tab:
         gr.HTML("""
         <div style="text-align:center; padding:10px 0;">
@@ -909,7 +1073,7 @@ with gr.Blocks(
         fridge_table.select(fn=select_fridge_item, inputs=[fridge_items_state], outputs=[selected_fridge_id, fridge_status_md])
         remove_fridge_btn.click(fn=remove_fridge_item, inputs=[selected_fridge_id], outputs=fridge_outputs)
 
-    # ── Tab 3：個人化設定 ──
+    # ── Tab 5：個人化設定 ──
     with gr.Tab("個人化設定"):
         gr.HTML("""     
         <div style="background-color:#FFFAED; padding:12px; border-radius:10px; text-align:center;">
@@ -962,7 +1126,7 @@ with gr.Blocks(
         load_profile_btn.click(fn=load_profile, outputs=[diet_radio, goal_radio, allergy_check, profile_status])
         save_profile_btn.click(fn=save_profile, inputs=[diet_radio, goal_radio, allergy_check], outputs=[profile_status])
 
-    # ── Tab 4：歷史菜單 ──
+    # ── Tab 6：歷史菜單 ──
     with gr.Tab("📜 歷史菜單") as history_tab:
         gr.HTML("""
         <div style="text-align:center; padding:10px 0;">
@@ -1039,6 +1203,7 @@ with gr.Blocks(
             selected_history_id,
         ],
     )
+    demo.load(fn=festival_hint, outputs=[festival_hint_md])
 
 
 if __name__ == "__main__":
