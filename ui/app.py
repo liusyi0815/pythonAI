@@ -479,34 +479,40 @@ def run_image_recognition(image):
     except Exception as e:
         return "", f"辨識失敗：{e}"
 
-def generate_menu(ingredient_str: str):
+def render_menu(result: dict, servings: int, shopping_only: bool) -> list[str]:
+    """把推薦結果轉成三個分頁的內容，份量依用餐人數換算。"""
+    profile = result["profile_used"]
+    profile_note = (
+        f"> 使用設定：{profile['diet']}，目標：{profile['goal']}\n\n"
+    )
+    # 部分食材不認得時，在菜單上方提醒
+    if result.get("message"):
+        profile_note = f"> ⚠️ {result['message']}\n>\n" + profile_note
+    # 加上獎牌排名
+    medals = ["🥇 至尊料理", "🥈 絕品料理", "🥉 佳品料理"]
+    outputs = [
+        profile_note + f"### {medal}\n\n" + recipe_to_markdown(recipe, i, servings, shopping_only)
+        for i, (medal, recipe) in enumerate(zip(medals, result["recipes"]))
+    ]
+    return outputs + [""] * (3 - len(outputs))
+
+def generate_menu(ingredient_str: str, servings: int, shopping_only: bool):
+    """回傳三個分頁的內容，以及推薦結果（換人數時直接重算，不用重新推薦）"""
     if not ingredient_str.strip():
-        return "請先輸入食材", "", ""
+        return "請先輸入食材", "", "", None
     try:
         result = client.recommend_menu(USER_ID, split_ingredients(ingredient_str))
-        recipes = result["recipes"]
-        profile = result["profile_used"]
-        if not recipes:
+        if not result["recipes"]:
             message = result.get("message") or "目前找不到適合的推薦菜單，請調整食材或個人化設定。"
-            return message, "", ""
-        profile_note = (
-            f"> 使用設定：{profile['diet']}，目標：{profile['goal']}\n\n"
-        )
-        # 部分食材不認得時，在菜單上方提醒
-        if result.get("message"):
-            profile_note = f"> ⚠️ {result['message']}\n>\n" + profile_note
-        # 加上獎牌排名
-        medals = ["🥇 至尊料理", "🥈 絕品料理", "🥉 佳品料理"]
-        outputs = []
-        for i, recipe in enumerate(recipes[:3]):
-            medal = medals[i] if i < 3 else ""
-            md = profile_note + f"### {medal}\n\n" + recipe_to_markdown(recipe, i)
-            outputs.append(md)
-        while len(outputs) < 3:
-            outputs.append("")
-        return outputs[0], outputs[1], outputs[2]
+            return message, "", "", None
+        return *render_menu(result, servings, shopping_only), result
     except Exception as e:
-        return f"推薦失敗：{e}", "", ""
+        return f"推薦失敗：{e}", "", "", None
+
+def change_servings(result: dict | None, servings: int, shopping_only: bool):
+    if not result:
+        return gr.skip(), gr.skip(), gr.skip()
+    return tuple(render_menu(result, servings, shopping_only))
 
 def save_recipe(recipe_md: str, recipe_idx: int, ingredient_str: str):
     if not recipe_md:
@@ -823,7 +829,14 @@ with gr.Blocks(
                 )
                 fridge_fill_btn = gr.Button("🧊 帶入冰箱食材", variant="secondary")
                 fridge_fill_status = gr.Markdown("")
+                servings_input = gr.Dropdown(
+                    choices=[("依食譜原量", 0)] + [(f"{n} 人", n) for n in range(1, 11)],
+                    value=0,
+                    label="用餐人數",
+                )
+                shopping_only_input = gr.Checkbox(label="只換算買菜清單（食譜用量不變）")
                 generate_btn = gr.Button("開始進行推薦！", variant="primary")
+                menu_state   = gr.State(None)
 
             with gr.Column(scale=2):
                 gr.HTML("""
@@ -847,7 +860,10 @@ with gr.Blocks(
 
         recognize_btn.click(fn=run_image_recognition, inputs=[image_input], outputs=[ingredient_input, recognize_status])
         fridge_fill_btn.click(fn=fill_from_fridge, inputs=[ingredient_input], outputs=[ingredient_input, fridge_fill_status])
-        generate_btn.click(fn=generate_menu, inputs=[ingredient_input], outputs=[recipe_out_1, recipe_out_2, recipe_out_3])
+        recipe_outputs = [recipe_out_1, recipe_out_2, recipe_out_3]
+        generate_btn.click(fn=generate_menu, inputs=[ingredient_input, servings_input, shopping_only_input], outputs=[*recipe_outputs, menu_state])
+        for serving_control in (servings_input, shopping_only_input):
+            serving_control.change(fn=change_servings, inputs=[menu_state, servings_input, shopping_only_input], outputs=recipe_outputs)
         save_btn_1.click(fn=lambda md, ing: save_recipe(md, 0, ing), inputs=[recipe_out_1, ingredient_input], outputs=[save_status])
         save_btn_2.click(fn=lambda md, ing: save_recipe(md, 1, ing), inputs=[recipe_out_2, ingredient_input], outputs=[save_status])
         save_btn_3.click(fn=lambda md, ing: save_recipe(md, 2, ing), inputs=[recipe_out_3, ingredient_input], outputs=[save_status])

@@ -6,6 +6,8 @@
 recipes.json 保留原始寫法，畫面上仍會顯示份量。
 """
 import re
+from fractions import Fraction
+from math import ceil
 
 # 標準名稱 → 視為相同食材的其他寫法
 ALIASES = {
@@ -149,6 +151,82 @@ def split_amount(text: str) -> tuple[str, str]:
     if amount in {"約", "一", "各"}:                           # 原始資料缺了數量
         amount = ""
     return name.strip(" :："), amount
+
+
+# ── 份量換算 ──
+_CHINESE_NUMBERS = {"半": Fraction(1, 2), "兩": 2} | {
+    char: value for value, char in enumerate("一二三四五六七八九十", start=1)
+}
+_FRACTION_CHARS = {"½": Fraction(1, 2), "¼": Fraction(1, 4), "¾": Fraction(3, 4)}
+_NUMBER = re.compile(
+    r"\d+\s*/\s*\d+|\d+(?:\.\d+)?|[½¼¾]"
+    r"|(?:(?<=^)|(?<=^[約各]))[半一二兩三四五六七八九十]"      # 國字只看開頭：一大匙、各兩顆
+)
+_UNIT = re.compile(r"\s*(?:[~～-]\s*[\d./]+\s*)?([A-Za-z]+|[大中小]?[\u4e00-\u9fff])")
+_WEIGHTS = {"克", "g", "毫", "ml", "cc", ""}             # 只寫數字的（水 200）也當成克或毫升
+_LARGE_WEIGHTS = {"公", "kg", "磅", "斤"}
+_COUNTABLE = set("顆個片條根把包盒罐支隻塊朵瓣副尾株枚綑捆張串粒")
+_NICE_FRACTIONS = [Fraction(1, 8), Fraction(1, 4), Fraction(1, 3), Fraction(1, 2),
+                   Fraction(2, 3), Fraction(3, 4), Fraction(1)]
+
+
+def _to_number(text: str) -> Fraction:
+    if text in _FRACTION_CHARS:
+        return _FRACTION_CHARS[text]
+    if text in _CHINESE_NUMBERS:
+        return Fraction(_CHINESE_NUMBERS[text])
+    return Fraction(text.replace(" ", ""))
+
+
+def _format_number(value: Fraction, unit: str, whole: bool) -> str:
+    unit = unit.lower()
+    if value == 0:
+        return "0"
+    if unit in _LARGE_WEIGHTS:
+        return f"{float(value):.2f}".rstrip("0").rstrip(".")
+    if unit in _WEIGHTS:
+        return str(round(value)) if value >= 10 else f"{float(value):.1f}".removesuffix(".0")
+    if whole and unit[-1] in _COUNTABLE:
+        return str(ceil(value))
+    if value < 1:                                        # 量匙好量的分數：1/3小匙、3/4顆
+        return str(min(_NICE_FRACTIONS, key=lambda nice: abs(nice - value)))
+    return f"{float(value):.1f}".removesuffix(".0")
+
+
+def scale_amount(amount: str, factor: Fraction, whole: bool = False) -> str:
+    """
+    依倍數換算份量：('1.5大匙', 2) → '3大匙'；「適量」「少許」沒有數字，維持原樣。
+    whole=True 用在買菜清單：雞蛋、洋蔥這類整顆買的無條件進位。
+    """
+    if factor == 1 and not whole:
+        return amount
+
+    def scale_one(text: str) -> str:
+        def replace(found: re.Match) -> str:
+            unit = _UNIT.match(text, found.end())
+            if unit:
+                unit_text = unit.group(1)
+            else:                                        # 冬瓜 半 → 指半個；水 200 → 指毫升
+                unit_text = "個" if found.group() in _CHINESE_NUMBERS else ""
+            return _format_number(_to_number(found.group()) * factor, unit_text, whole)
+        return _NUMBER.sub(replace, text)
+
+    return " + ".join(scale_one(part) for part in amount.split(" + "))
+
+
+def scale_ingredient(text: str, factor: Fraction) -> str:
+    """換算食譜裡的一行食材，名稱與備註不變：'雞腿 1公斤[食材]' → '雞腿 2公斤[食材]'"""
+    body, bracket, note = text.partition("[")
+    found = _AMOUNT.search(body)
+    if not found or not split_amount(text)[1]:
+        return text
+    spaces = found.group()[:len(found.group()) - len(found.group().lstrip())]
+    return body[:found.start()] + spaces + scale_amount(found.group().strip(), factor) + bracket + note
+
+
+def has_scalable_amount(items: list[str]) -> bool:
+    """有沒有任何一項寫了可以換算的數量。"""
+    return any(_NUMBER.search(split_amount(item)[1]) for item in items)
 
 
 def parse_ingredients(text: str) -> list[str]:

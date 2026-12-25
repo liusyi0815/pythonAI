@@ -43,6 +43,7 @@ class RecipeResult(BaseModel):
     required_ingredients: list[str]
     optional_ingredients: list[str]
     steps: list[str]
+    servings_base: int = 1
     match_ratio: float
     missing_ingredients: list[ShoppingItem] = []
     seasonings: list[str] = []
