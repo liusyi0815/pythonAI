@@ -46,10 +46,26 @@ def make_banner():
     </div>
     """
 
+
+def make_theme():
+    """
+    整個介面只設計了淺色配色，所以讓深色模式沿用淺色的顏色。
+    不要改用「.dark span { color: ... !important }」這類規則，會蓋掉紅框白字等個別指定的顏色。
+    """
+    theme = gr.themes.Soft().set(
+        block_title_text_color="#000000",  # 欄位標題，預設是紫色
+        color_accent="#244D82",            # 分頁底線、表格選取框，預設是紫色
+    )
+    for name in list(vars(theme)):
+        if name.endswith("_dark"):
+            setattr(theme, name, getattr(theme, name.removesuffix("_dark")))
+    return theme
+
+
 CHINESE_ANIME_CSS = """
 
 /* ============================================
-   強制淺色模式（修復深色模式顯示問題）
+   固定淺色配色（深色模式的顏色由 make_theme 處理）
    ============================================ */
 :root, .dark, .gr-theme-soft.dark {
     --background-fill-primary: #F8FAFF !important;
@@ -73,63 +89,6 @@ CHINESE_ANIME_CSS = """
     --neutral-800: #000000 !important;
 }
 
-.dark .gradio-container {
-    background: linear-gradient(180deg, #F8FAFF 0%, #F8FAFF 100%) !important;
-}
-.dark .gradio-container * {
-    --block-background-fill: #F8FAFF !important;
-}
-.dark label, .dark .gr-markdown, .dark .gr-markdown h3,
-.dark span, .dark p, .dark h1, .dark h2, .dark h3, .dark h4 {
-    color: #000000 !important;
-}
-.dark textarea, .dark input[type="text"], .dark .gr-textbox textarea {
-    background: #F8FAFF !important;
-    color: #000000 !important;
-    border-color: #B0BEC5 !important;
-}
-.dark .gr-radio, .dark .gr-checkbox-group,
-.dark .gr-group, .dark .gr-form,
-.dark .gr-panel, .dark .gr-box,
-.dark fieldset, .dark .block {
-    background: #F8FAFF !important;
-    color: #000000 !important;
-}
-.dark .gr-radio label span,
-.dark .gr-checkbox-group label span,
-.dark input[type="radio"] + span,
-.dark input[type="checkbox"] + span {
-    color: #000000 !important;
-}
-.dark .gr-dropdown, .dark select {
-    background: #F8FAFF !important;
-    color: #000000 !important;
-}
-.dark button.secondary {
-    color: #000000 !important;
-    background: #F8FAFF !important;
-    border: 1px solid #B0BEC5 !important;
-}
-.dark .pref-card, .dark .pref-card * {
-    background: #F8FAFF !important;
-    color: #000000 !important;
-}
-.dark .pref-card fieldset,
-.dark .pref-card .block,
-.dark .pref-card .wrap {
-    background: #F8FAFF !important;
-    border-color: transparent !important;
-}
-.dark .upload-area, .dark .upload-area * {
-    background: #F8FAFF !important;
-    color: #000000 !important;
-}
-.dark .block .label-wrap span,
-.dark .block > label > span {
-    background: #F8FAFF !important;
-    color: #000000 !important;
-}
-
 /* ====== 整體背景 ====== */
 body, .gradio-container {
     background: linear-gradient(180deg, #F8FAFF 0%, #F8FAFF 100%) !important;
@@ -144,7 +103,7 @@ body, .gradio-container {
     border-radius: 12px !important;
 }
 
-/* 料理標籤：深色模式的預設底色是黑色，會和黑字疊在一起 */
+/* 料理標籤（淺黃底、深藍字） */
 .gradio-container .prose :not(pre) > code {
     background: #FFF3D0 !important;
     color: #254f81 !important;
@@ -450,11 +409,11 @@ input[type="checkbox"]:checked:hover {
     color: #000000 !important;
 }
 
-/ 表頭維持深藍底白字 /
+/* 表頭維持深藍底白字（.cell-wrap 蓋在 th 上面，要一起指定） */
 :is(#history-table, #fridge-table) thead,
 :is(#history-table, #fridge-table) thead tr,
 :is(#history-table, #fridge-table) thead th,
-:is(#history-table, #fridge-table) thead {
+:is(#history-table, #fridge-table) thead .cell-wrap {
     background-color: #244D82 !important;
     background: #244D82 !important;
     color: #FFF3D0 !important;
@@ -832,7 +791,7 @@ def fill_from_fridge(ingredient_str: str):
 with gr.Blocks(
 
     title="菜單推薦器",
-    theme=gr.themes.Soft(),
+    theme=make_theme(),
     css=CHINESE_ANIME_CSS,
 ) as demo:
     
